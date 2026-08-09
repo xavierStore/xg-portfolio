@@ -185,13 +185,13 @@ h1 {
   align-items: baseline;
   gap: 0.24em;
   white-space: nowrap;
-  animation: word-swap 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .changing-word {
   position: relative;
   display: inline-block;
   color: var(--blue);
+  animation: word-swap 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .changing-word::after {

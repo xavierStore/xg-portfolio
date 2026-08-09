@@ -233,8 +233,8 @@ export default function Home() {
               <span className="sr-only">I like making cool stuff.</span>
               <span aria-hidden="true">
                 <span className="headline-lead">I like making</span>
-                <span className="headline-tail" key={words[wordIndex]}>
-                  <span className="changing-word">{words[wordIndex]}</span>
+                <span className="headline-tail">
+                  <span className="changing-word" key={words[wordIndex]}>{words[wordIndex]}</span>
                   <span className="headline-stuff">stuff.</span>
                 </span>
               </span>

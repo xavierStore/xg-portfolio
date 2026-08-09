@@ -64,7 +64,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-card\[open\]/);
   assert.match(page, /className="headline-lead">I like making/);
-  assert.match(page, /className="headline-tail" key=/);
+  assert.match(page, /className="changing-word" key=/);
   assert.match(page, /className="headline-stuff">stuff\./);
   assert.match(css, /container-type:\s*inline-size/);
   assert.match(css, /\.headline-tail[\s\S]*display:\s*flex[\s\S]*align-items:\s*baseline[\s\S]*white-space:\s*nowrap/);
