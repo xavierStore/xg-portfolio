@@ -177,8 +177,8 @@ h1 {
   position: relative;
   display: inline-grid;
   min-width: 4.5em;
+  justify-items: end;
   color: var(--blue);
-  text-align: left;
 }
 
 .changing-word span {
@@ -1060,6 +1060,10 @@ footer p {
 
   h1 {
     font-size: clamp(2.75rem, 14vw, 4.2rem);
+  }
+
+  .changing-word {
+    justify-items: start;
   }
 
   .hero-actions {
