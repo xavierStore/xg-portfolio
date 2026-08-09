@@ -59,7 +59,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /\.changing-word span::after/);
   assert.match(css, /\.floating-section-nav/);
   assert.match(css, /animation-timeline:\s*view\(\)/);
-  assert.match(css, /@media \(min-width:\s*981px\)[\s\S]*scroll-snap-type:\s*x mandatory/);
+  assert.doesNotMatch(css, /scroll-snap-type/);
   assert.doesNotMatch(page, /seven seconds to one/i);
   assert.doesNotMatch(page, /Firebase Cloud Functions|AWS Lightsail|cloud deployments/i);
   assert.match(layout, /Xavier Goh \| Mobile Software Engineer/);

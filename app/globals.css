@@ -993,24 +993,6 @@ footer p {
   }
 }
 
-@media (min-width: 981px) {
-  .project-list {
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    padding-bottom: 1rem;
-    scroll-padding-inline: 0;
-    scroll-snap-type: x mandatory;
-    scrollbar-color: #b8c6e7 transparent;
-  }
-
-  .project-card {
-    flex: 0 0 min(78vw, 760px);
-    align-self: flex-start;
-    scroll-snap-align: start;
-  }
-}
-
 @media (max-width: 620px) {
   body {
     font-size: 15px;
