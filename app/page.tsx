@@ -26,6 +26,26 @@ const skills = [
     icon: "🛠️",
     copy: "I make working prototypes early so the team can learn from something real instead of guessing.",
   },
+  {
+    label: "AI for development",
+    icon: "✨",
+    copy: "I use AI to explore solutions, review code, handle repetitive work, and turn rough ideas into working prototypes faster.",
+  },
+  {
+    label: "Project planning",
+    icon: "🗺️",
+    copy: "I turn a broad idea into clear milestones, practical tasks, and a build sequence the team can act on.",
+  },
+  {
+    label: "Project delivery",
+    icon: "✅",
+    copy: "I keep scope and progress visible, coordinate across product and engineering, and follow work through to release.",
+  },
+  {
+    label: "Backend work",
+    icon: "⚙️",
+    copy: "I connect apps to APIs and work across backend tasks, Firebase functions, Laravel services, and cloud deployments.",
+  },
 ];
 
 const experience = [
@@ -60,8 +80,8 @@ const projects = [
     summary: "A merchant app revamp that brings essential store operations into one mobile workspace.",
     problem: "Merchants needed faster access to the everyday tools they used to run their stores.",
     contribution: "I worked across the Flutter app, web platform, native device features, backend tasks, and product design.",
-    decision: "For a core POS flow, I used an offline-first approach instead of waiting on repeated network requests.",
-    result: "The task dropped from seven seconds to one, making a repeated checkout action feel immediate.",
+    decision: "I focused on dependable mobile workflows, clear information hierarchy, and reusable patterns that could support future features.",
+    result: "Merchants gained a faster, more consistent way to manage essential store operations from their phones.",
     tags: ["Flutter", "iOS & Android", "Vue.js"],
     image: "/projects/easystore-mobile.png",
     imageAlt: "EasyStore merchant dashboard shown on tablet and mobile screens",
@@ -106,11 +126,14 @@ export default function Home() {
   const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (wordIndex === words.length - 1) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setWordIndex(words.length - 1);
+      return;
+    }
     const timer = window.setTimeout(() => {
-      setWordIndex((current) => reduceMotion ? words.length - 1 : current + 1);
-    }, reduceMotion ? 0 : 560);
+      setWordIndex((current) => (current + 1) % words.length);
+    }, 1000);
     return () => window.clearTimeout(timer);
   }, [wordIndex]);
 
@@ -149,7 +172,7 @@ export default function Home() {
         const distance = document.documentElement.scrollHeight - window.innerHeight;
         const progress = distance > 0 ? Math.min(window.scrollY / distance, 1) : 0;
         progressRef.current?.style.setProperty("transform", `scaleX(${progress})`);
-        setShowTop(window.scrollY > window.innerHeight * 0.75);
+        setShowTop(window.scrollY > window.innerHeight * 0.9);
         frame = 0;
       });
     };
@@ -204,7 +227,7 @@ export default function Home() {
                 stuff.
               </span>
             </h1>
-            <p className="hero-lede">Mobile apps are my main thing. I also design interfaces and build for the web.</p>
+            <p className="hero-lede">Mobile apps are my main thing. I also design interfaces, build for the web, and use AI to prototype, review, and ship faster.</p>
 
             <div className="hero-actions">
               <a className="button button-primary" href="#work">See my work <span aria-hidden="true">↘</span></a>
@@ -253,15 +276,15 @@ export default function Home() {
           </aside>
 
           <section id="about" className="content-section intro-section" aria-labelledby="about-title">
-            <p className="section-kicker" data-reveal>About</p>
-            <div data-reveal>
+            <p className="section-kicker" data-reveal="label">About</p>
+            <div data-reveal="heading">
               <h2 id="about-title">I build the thing, then sweat the small stuff.</h2>
               <p className="large-copy">
                 For more than five years, I’ve been turning product ideas into apps people can actually use. I’m happiest somewhere between a rough sketch and a finished release—working out how it should feel, then making it real.
               </p>
             </div>
 
-            <div className="skill-playground" data-reveal>
+            <div className="skill-playground" data-reveal="panel">
               <div className="skill-tabs" aria-label="What I make">
                 {skills.map((skill, index) => (
                   <button
@@ -285,11 +308,11 @@ export default function Home() {
 
         <div className="story-column">
           <section id="experience" className="content-section" aria-labelledby="experience-title">
-            <p className="section-kicker" data-reveal>Experience</p>
-            <h2 id="experience-title" data-reveal>Good work, shipped.</h2>
+            <p className="section-kicker" data-reveal="label">Experience</p>
+            <h2 id="experience-title" data-reveal="heading">Good work, shipped.</h2>
             <div className="timeline">
               {experience.map((item) => (
-                <article className="timeline-item" key={`${item.company}-${item.role}`} data-reveal>
+                <article className="timeline-item" key={`${item.company}-${item.role}`} data-reveal="row">
                   <p className="timeline-period">{item.period}</p>
                   <div>
                     <h3>{item.role} <span>· {item.company}</span></h3>
@@ -304,11 +327,11 @@ export default function Home() {
           </section>
 
           <section id="work" className="content-section" aria-labelledby="work-title">
-            <p className="section-kicker" data-reveal>Selected work</p>
-            <h2 id="work-title" data-reveal>A few things I’ve enjoyed making.</h2>
+            <p className="section-kicker" data-reveal="label">Selected work</p>
+            <h2 id="work-title" data-reveal="heading">A few things I’ve enjoyed making.</h2>
             <div className="project-list">
               {projects.map((project) => (
-                <details className={`project-card project-${project.id}`} key={project.id} data-reveal>
+                <details className={`project-card project-${project.id}`} key={project.id} data-reveal="project">
                   <summary className="project-toggle">
                     <span className="project-number">{project.number}</span>
                     <span className="project-heading">
@@ -337,7 +360,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="contact" className="content-section contact-section" aria-labelledby="contact-title" data-reveal>
+          <section id="contact" className="content-section contact-section" aria-labelledby="contact-title" data-reveal="heading">
             <p className="section-kicker">What’s next?</p>
             <h2 id="contact-title">Have something interesting in mind?</h2>
             <p>Send me a note. I’m always happy to talk about a good idea, a tricky app, or something fun to build.</p>
@@ -351,10 +374,22 @@ export default function Home() {
         </div>
       </main>
 
+      <nav className={`floating-section-nav ${showTop ? "is-visible" : ""}`} aria-label="Quick section navigation">
+        {sections.map((section) => (
+          <a key={section} className={activeSection === section ? "is-active" : ""} href={`#${section}`}>
+            {section}
+          </a>
+        ))}
+        <a className="top-link" href="#top">Top <span aria-hidden="true">↑</span></a>
+      </nav>
+
       <button
         className={`back-to-top ${showTop ? "is-visible" : ""}`}
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        })}
         aria-label="Back to top"
       >
         ↑

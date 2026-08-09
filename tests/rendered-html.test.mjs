@@ -24,6 +24,9 @@ test("server-renders Xavier's portfolio", async () => {
   assert.match(html, /EasyStore Mobile/);
   assert.match(html, /Workz2gether/);
   assert.match(html, /Chillibuddy/);
+  assert.match(html, /AI for development/);
+  assert.match(html, /Project planning/);
+  assert.match(html, /Backend work/);
   assert.match(html, /mailto:goh1406@gmail\.com/);
   assert.match(html, /Xavier_Goh_Resume\.pdf/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
@@ -40,6 +43,7 @@ test("keeps interactions accessible and the starter removed", async () => {
 
   assert.match(page, /^"use client";/);
   assert.match(page, /IntersectionObserver/);
+  assert.match(page, /\(current \+ 1\) % words\.length/);
   assert.match(page, /<details/);
   assert.match(page, /<summary/);
   assert.match(page, /aria-pressed=/);
@@ -51,6 +55,9 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-card\[open\]/);
   assert.match(css, /\.changing-word span::after/);
+  assert.match(css, /\.floating-section-nav/);
+  assert.match(css, /animation-timeline:\s*view\(\)/);
+  assert.doesNotMatch(page, /offline-first|seven seconds to one/i);
   assert.match(layout, /Xavier Goh — Mobile Software Engineer/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.doesNotMatch(`${page}\n${layout}`, /johor|malaysia|singapore|puchong|payment/i);
