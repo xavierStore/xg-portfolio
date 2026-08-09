@@ -24,7 +24,7 @@ test("server-renders Xavier's portfolio", async () => {
   assert.match(html, /EasyStore Mobile/);
   assert.match(html, /Workz2gether/);
   assert.match(html, /Chillibuddy/);
-  assert.match(html, /AI-assisted development/);
+  assert.match(html, /AI in my workflow/);
   assert.match(html, /Product planning/);
   assert.match(html, /Rails &amp; Vue\.js/);
   assert.match(html, /Mobile Engineer I/);
@@ -59,10 +59,12 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /\.changing-word span::after/);
   assert.match(css, /\.floating-section-nav/);
   assert.match(css, /animation-timeline:\s*view\(\)/);
-  assert.match(css, /scroll-snap-type:\s*x mandatory/);
+  assert.match(css, /@media \(min-width:\s*981px\)[\s\S]*scroll-snap-type:\s*x mandatory/);
   assert.doesNotMatch(page, /seven seconds to one/i);
   assert.doesNotMatch(page, /Firebase Cloud Functions|AWS Lightsail|cloud deployments/i);
-  assert.match(layout, /Xavier Goh — Mobile Software Engineer/);
+  assert.match(layout, /Xavier Goh \| Mobile Software Engineer/);
+  assert.doesNotMatch(`${page}\n${layout}`, /—/);
+  assert.doesNotMatch(page, /badge:\s*"Promotion"|Promoted to|Promoted from/i);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.doesNotMatch(`${page}\n${layout}`, /johor|malaysia|singapore|puchong|payment/i);
   await Promise.all([

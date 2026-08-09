@@ -529,18 +529,6 @@ h2 {
   font-weight: 600;
 }
 
-.timeline-item h3 .role-badge {
-  display: inline-flex;
-  margin-left: 0.65rem;
-  border-radius: 999px;
-  padding: 0.18rem 0.45rem;
-  background: var(--blue-soft);
-  color: var(--blue-dark);
-  font-size: 0.62rem;
-  font-weight: 800;
-  vertical-align: 0.12rem;
-}
-
 .timeline-item p:not(.timeline-period) {
   max-width: 660px;
   margin: 0.65rem 0 0;
@@ -1005,7 +993,7 @@ footer p {
   }
 }
 
-@media (min-width: 621px) and (max-width: 980px) {
+@media (min-width: 981px) {
   .project-list {
     display: flex;
     overflow-x: auto;
@@ -1017,7 +1005,7 @@ footer p {
   }
 
   .project-card {
-    flex: 0 0 min(78vw, 620px);
+    flex: 0 0 min(78vw, 760px);
     align-self: flex-start;
     scroll-snap-align: start;
   }

@@ -10,7 +10,7 @@ Hiring managers, recruiters, engineering leads, and potential collaborators who 
 
 ## Product Purpose
 
-Present Xavier as a capable, product-minded mobile engineer who can use AI effectively and work across mobile architecture, product planning, design, Vue.js, and Ruby on Rails. Success means a visitor can understand his focus, promotion path, strongest work, and how to contact him without digging through buzzwords.
+Present Xavier as a capable, product-minded mobile engineer who uses AI tools with care and works across mobile architecture, product planning, design, Vue.js, and Ruby on Rails. Success means a visitor can understand his focus, career path, strongest work, and how to contact him without digging through buzzwords.
 
 ## Brand Personality
 

@@ -9,7 +9,7 @@ const skills = [
   {
     label: "Mobile engineering",
     mark: "📱",
-    copy: "I build Flutter and React Native apps that feel quick, clear, and nice to use—from the first rough flow all the way to the app stores.",
+    copy: "I build Flutter and React Native apps that feel quick, clear, and nice to use. I’m there from the first rough flow all the way to the app stores.",
   },
   {
     label: "Mobile architecture",
@@ -24,7 +24,7 @@ const skills = [
   {
     label: "Product planning",
     mark: "🗺️",
-    copy: "I turn big feature ideas into specs, smaller tasks, and a plan the team can actually build—without too much hand-waving.",
+    copy: "I turn big feature ideas into specs, smaller tasks, and a plan the team can actually build. Less hand-waving, fewer surprises.",
   },
   {
     label: "Product design",
@@ -32,45 +32,43 @@ const skills = [
     copy: "I sketch flows in Figma, make them look good, and keep polishing until the shipped screen still feels like the original idea.",
   },
   {
-    label: "AI-assisted development",
+    label: "AI in my workflow",
     mark: "🤖",
-    copy: "I use Claude Code, Codex, and good prompts to scope features, write Flutter code, and debug faster—then I check the work like I would any teammate’s.",
+    copy: "I use Claude Code and Codex for scoping, debugging, and a second set of eyes on Flutter code. They speed up the boring bits, but I still make the calls and own what ships.",
   },
 ];
 
 const experience = [
   {
-    period: "Jul 2025 — Now",
+    period: "Jul 2025 to Now",
     role: "Mobile Engineer II",
     company: "EasyStore",
-    badge: "Promotion",
-    copy: "Promoted to own the EasyStore App POS module end to end, including architecture, feature development, and production issue resolution. I drive feature epics from scope to release, write specs, create Figma wireframes and high-fidelity mockups, contribute to the Vue.js web platform, and introduced Claude Code and Codex practices for scoping, Flutter implementation, and debugging. I also onboarded 3–5 engineers onto the mobile codebase.",
+    copy: "As Mobile Engineer II, I look after the EasyStore App POS module from architecture to production fixes. I write specs, sketch flows in Figma, build Flutter features, and jump into Vue.js when the web side needs work. I also helped the team get comfortable with Claude Code and Codex, and onboarded 3 to 5 engineers onto the mobile codebase.",
     tags: ["Flutter", "Vue.js", "Figma", "Claude Code", "Codex"],
   },
   {
-    period: "Jul 2021 — Jun 2025",
+    period: "Jul 2021 to Jun 2025",
     role: "Mobile Engineer I",
     company: "EasyStore",
-    copy: "Shipped Shopping App, EasyStore, and Project Unite to the App Store and Google Play, reaching 71,000+ combined downloads. I reworked core POS checkout around an offline-first sync model, built native receipt-printer support for iOS and Android, and delivered Ruby on Rails backend changes alongside mobile features.",
+    copy: "I helped ship Shopping App, EasyStore, and Project Unite to the App Store and Google Play, reaching 71,000+ combined downloads. I also rebuilt a core POS checkout flow around offline sync, added native receipt-printer support for iOS and Android, and handled the Rails changes that came with the mobile work.",
     tags: ["Flutter", "iOS", "Android", "Ruby on Rails"],
   },
   {
-    period: "Jan 2021 — Jul 2021",
+    period: "Jan 2021 to Jul 2021",
     role: "Software Engineer",
     company: "Marslab Solution",
-    badge: "Promotion",
-    copy: "Promoted from intern and built Ufresh in a three-person team, owning Flutter development and release work. I also worked with React Native at Marslab, improved app stability, and simplified the shopping and purchase journeys.",
+    copy: "I stayed on after my internship to build Ufresh in a three-person team, taking care of Flutter development and release work. I also worked with React Native at Marslab, fixed stability issues, and made the shopping flow easier to follow.",
     tags: ["Flutter", "React Native", "Mobile releases"],
   },
   {
-    period: "Aug 2020 — Jan 2021",
+    period: "Aug 2020 to Jan 2021",
     role: "Software Engineer Intern",
     company: "Marslab Solution",
     copy: "Built web application features, supported defect testing, and introduced Gitflow to make version control and release collaboration clearer for the team.",
     tags: ["Web", "Testing", "Gitflow"],
   },
   {
-    period: "2019 — 2021",
+    period: "2019 to 2021",
     role: "Freelance Programmer",
     company: "HUAGE Enterprise",
     copy: "I turned design specifications into working features, tested releases, fixed client issues, and supported people using new functionality.",
@@ -86,8 +84,8 @@ const projects = [
     summary: "A merchant app revamp that brings essential store operations into one mobile workspace.",
     problem: "Merchants needed faster access to the everyday tools they used to run their stores.",
     contribution: "I worked across the Flutter app, Vue.js web platform, native device features, Ruby on Rails backend changes, and product design.",
-    decision: "I focused on dependable mobile workflows, clear information hierarchy, and reusable patterns that could support future features.",
-    result: "Merchants gained a faster, more consistent way to manage essential store operations from their phones.",
+    decision: "I kept everyday store tasks close at hand and reused familiar patterns across the app so new features would still feel at home.",
+    result: "Merchants got a quicker, more predictable way to handle day-to-day store work from their phones.",
     tags: ["Flutter", "iOS & Android", "Vue.js"],
     image: "/projects/easystore-mobile.png",
     imageAlt: "EasyStore merchant dashboard shown on tablet and mobile screens",
@@ -99,8 +97,8 @@ const projects = [
     summary: "A cross-platform mobile workspace for assignments, task ownership, and progress.",
     problem: "Project members needed a clearer way to see their tasks, stages, and progress away from a desktop.",
     contribution: "I built the Flutter app for iOS and Android and connected its assignment and task flows to the existing Laravel API.",
-    decision: "I kept project stages and task status visible in the main flow so progress did not depend on several nested screens.",
-    result: "The app brought assignments, ownership, and updates into one straightforward mobile workspace.",
+    decision: "I put project stages and task status in the main flow so people could check progress without digging through a stack of screens.",
+    result: "Assignments, ownership, and updates lived in one place, which made the app much easier to follow on the go.",
     tags: ["Flutter", "iOS & Android", "Laravel API"],
     image: "/projects/workz2gether.png",
     imageAlt: "Workz2gether mobile screens showing project stages and assigned tasks",
@@ -112,8 +110,8 @@ const projects = [
     summary: "A local-business discovery and loyalty app with games, promotions, and rewards.",
     problem: "Local businesses needed a more engaging way to be discovered and bring customers back.",
     contribution: "I built the React Native mobile experience with Redux, including discovery, loyalty, games, promotions, and rewards flows.",
-    decision: "Discovery, promotions, and rewards were kept in one mobile flow instead of being split across separate products.",
-    result: "Customers could browse nearby offers, join reward activities, and return to participating businesses from one app.",
+    decision: "I kept discovery, promotions, and rewards in one flow so the app felt like one experience instead of a bunch of separate features.",
+    result: "People could find nearby offers, play for rewards, and come back to the same businesses without hopping between apps.",
     tags: ["React Native", "Redux", "React.js"],
     image: "/projects/chillibuddy.png",
     imageAlt: "Chillibuddy mobile screens showing local food categories and promotions",
@@ -233,7 +231,7 @@ export default function Home() {
                 stuff.
               </span>
             </h1>
-            <p className="hero-lede">Mobile apps are my main thing. I also design interfaces, build for the web, and use AI to prototype, review, and ship faster.</p>
+            <p className="hero-lede">Mobile apps are my main thing. I also design flows, build for the web, and use AI tools where they genuinely help.</p>
 
             <div className="hero-actions">
               <a className="button button-primary" href="#work">See my work <span aria-hidden="true">↘</span></a>
@@ -286,7 +284,7 @@ export default function Home() {
             <div data-reveal="heading">
               <h2 id="about-title">I build the thing, then sweat the small stuff.</h2>
               <p className="large-copy">
-                For more than five years, I’ve been turning product ideas into apps people can actually use. I’m happiest somewhere between a rough sketch and a finished release—working out how it should feel, then making it real.
+                For more than five years, I’ve been turning product ideas into apps people can actually use. I’m happiest somewhere between a rough sketch and a finished release. First I work out how it should feel, then I make it real.
               </p>
             </div>
 
@@ -321,10 +319,7 @@ export default function Home() {
                 <article className="timeline-item" key={`${item.company}-${item.role}`} data-reveal="row">
                   <p className="timeline-period">{item.period}</p>
                   <div>
-                    <h3>
-                      {item.role} <span>· {item.company}</span>
-                      {item.badge ? <span className="role-badge">{item.badge}</span> : null}
-                    </h3>
+                    <h3>{item.role} <span>· {item.company}</span></h3>
                     <p>{item.copy}</p>
                     <ul className="tag-list" aria-label={`${item.company} tools`}>
                       {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
