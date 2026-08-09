@@ -377,8 +377,9 @@ h1 {
 
 .social-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
   margin-top: 1.5rem;
   color: var(--muted);
   font-size: 0.8rem;
@@ -395,10 +396,8 @@ h1 {
   gap: 0.22rem;
 }
 
-.social-links a span {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
+.social-links > span {
+  color: #bfc5ce;
 }
 
 .story-column {
@@ -1092,10 +1091,13 @@ footer p {
   }
 
   .social-links {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
   }
 
   .skill-tabs {

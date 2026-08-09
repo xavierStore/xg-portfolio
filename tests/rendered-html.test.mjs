@@ -49,7 +49,8 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /\(current \+ 1\) % words\.length/);
   assert.match(page, /\(current \+ 1\) % portraitMessages\.length/);
   assert.match(page, /Still curious\? I like that 👀/);
-  assert.match(page, /Nice click ✨/);
+  assert.match(page, /Good choice ✨/);
+  assert.doesNotMatch(page, /LinkedIn <span|Résumé <span/);
   assert.match(page, /<details/);
   assert.match(page, /<summary/);
   assert.match(page, /aria-pressed=/);

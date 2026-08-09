@@ -121,7 +121,7 @@ const projects = [
 const sections = ["about", "experience", "work", "contact"];
 const portraitMessages = [
   "Hey there 👋",
-  "Nice click ✨",
+  "Good choice ✨",
   "Still curious? I like that 👀",
   "Thanks for stopping by ☕",
   "Let’s build something cool.",
@@ -282,8 +282,10 @@ export default function Home() {
 
           <div className="social-links">
             <a href="mailto:goh1406@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/xavier-goh1406" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="/Xavier_Goh_Resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/xavier-goh1406" target="_blank" rel="noreferrer">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+            <a href="/Xavier_Goh_Resume.pdf" download>Résumé</a>
           </div>
           </aside>
 
