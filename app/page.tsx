@@ -40,35 +40,35 @@ const skills = [
 
 const experience = [
   {
-    period: "Jul 2025 to Now",
+    period: "Jul 2025 – Now",
     role: "Mobile Engineer II",
     company: "EasyStore",
     copy: "As Mobile Engineer II, I look after the EasyStore App POS module from architecture to production fixes. I write specs, sketch flows in Figma, build Flutter features, and jump into Vue.js when the web side needs work. I also helped the team get comfortable with Claude Code and Codex, and onboarded 3 to 5 engineers onto the mobile codebase.",
     tags: ["Flutter", "Vue.js", "Figma", "Claude Code", "Codex"],
   },
   {
-    period: "Jul 2021 to Jun 2025",
+    period: "Jul 2021 – Jun 2025",
     role: "Mobile Engineer I",
     company: "EasyStore",
     copy: "I helped ship Shopping App, EasyStore, and Project Unite to the App Store and Google Play, reaching 71,000+ combined downloads. I also rebuilt a core POS checkout flow around offline sync, added native receipt-printer support for iOS and Android, and handled the Rails changes that came with the mobile work.",
     tags: ["Flutter", "iOS", "Android", "Ruby on Rails"],
   },
   {
-    period: "Jan 2021 to Jul 2021",
+    period: "Jan 2021 – Jul 2021",
     role: "Software Engineer",
     company: "Marslab Solution",
     copy: "I stayed on after my internship to build Ufresh in a three-person team, taking care of Flutter development and release work. I also worked with React Native at Marslab, fixed stability issues, and made the shopping flow easier to follow.",
     tags: ["Flutter", "React Native", "Mobile releases"],
   },
   {
-    period: "Aug 2020 to Jan 2021",
+    period: "Aug 2020 – Jan 2021",
     role: "Software Engineer Intern",
     company: "Marslab Solution",
     copy: "Built web application features, supported defect testing, and introduced Gitflow to make version control and release collaboration clearer for the team.",
     tags: ["Web", "Testing", "Gitflow"],
   },
   {
-    period: "2019 to 2021",
+    period: "2019 – 2021",
     role: "Freelance Programmer",
     company: "HUAGE Enterprise",
     copy: "I turned design specifications into working features, tested releases, fixed client issues, and supported people using new functionality.",

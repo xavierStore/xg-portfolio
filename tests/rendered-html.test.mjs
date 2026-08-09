@@ -28,6 +28,7 @@ test("server-renders Xavier's portfolio", async () => {
   assert.match(html, /Product planning/);
   assert.match(html, /Rails &amp; Vue\.js/);
   assert.match(html, /Mobile Engineer I/);
+  assert.match(html, /Jul 2025 – Now/);
   assert.match(html, /mailto:goh1406@gmail\.com/);
   assert.match(html, /Xavier_Goh_Resume\.pdf/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
