@@ -47,6 +47,8 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /IntersectionObserver/);
   assert.match(page, /classList\.toggle\("is-visible", entry\.isIntersecting\)/);
   assert.match(page, /\(current \+ 1\) % words\.length/);
+  assert.match(page, /\(current \+ 1\) % portraitMessages\.length/);
+  assert.match(page, /Still curious\? I like that\./);
   assert.match(page, /<details/);
   assert.match(page, /<summary/);
   assert.match(page, /aria-pressed=/);

@@ -119,15 +119,23 @@ const projects = [
 ];
 
 const sections = ["about", "experience", "work", "contact"];
+const portraitMessages = [
+  "Hey there 👋",
+  "Nice click.",
+  "Still curious? I like that.",
+  "Thanks for stopping by.",
+  "Let’s build something cool.",
+];
 
 export default function Home() {
   const [wordIndex, setWordIndex] = useState(0);
   const [activeSkill, setActiveSkill] = useState(0);
   const [activeSection, setActiveSection] = useState("about");
-  const [showHello, setShowHello] = useState(false);
+  const [portraitMessage, setPortraitMessage] = useState(-1);
   const [showTop, setShowTop] = useState(false);
   const portraitRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const showNextPortraitMessage = () => setPortraitMessage((current) => (current + 1) % portraitMessages.length);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -245,19 +253,19 @@ export default function Home() {
               ref={portraitRef}
               onPointerMove={tiltPortrait}
               onPointerLeave={resetPortrait}
-              onClick={() => setShowHello((visible) => !visible)}
+              onClick={showNextPortraitMessage}
               role="button"
               tabIndex={0}
-              aria-label="Xavier’s illustrated portrait. Activate to say hello."
+              aria-label="Xavier’s illustrated portrait. Activate for another message."
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  setShowHello((visible) => !visible);
+                  showNextPortraitMessage();
                 }
               }}
             >
-              <span className={`speech-bubble ${showHello ? "is-showing" : ""}`} aria-live="polite">
-                {showHello ? "Hey there 👋" : ""}
+              <span className={`speech-bubble ${portraitMessage >= 0 ? "is-showing" : ""}`} aria-live="polite">
+                {portraitMessage >= 0 ? portraitMessages[portraitMessage] : ""}
               </span>
               <img src="/xavier-genmoji.png" alt="Genmoji-style portrait of Xavier in a beige blazer" width="900" height="900" />
               <span className="portrait-hint" aria-hidden="true">tap me</span>
