@@ -62,6 +62,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-card\[open\]/);
   assert.match(css, /\.changing-word span::after/);
+  assert.match(css, /\.speech-bubble[\s\S]*font-family:\s*var\(--font-sans\)[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.floating-section-nav/);
   assert.match(css, /animation-timeline:\s*view\(\)/);
   assert.doesNotMatch(css, /scroll-snap-type/);
