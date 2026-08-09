@@ -7,61 +7,67 @@ const words = ["useful", "thoughtful", "fun", "cool"];
 
 const skills = [
   {
-    label: "Mobile apps",
-    icon: "📱",
-    copy: "I build Flutter and React Native apps that feel quick, clear, and comfortable to use.",
+    label: "Mobile engineering",
+    mark: "Mobile",
+    copy: "I build and maintain production Flutter and React Native apps, from core product flows and state management through App Store and Google Play releases.",
   },
   {
-    label: "Web interfaces",
-    icon: "🧩",
-    copy: "I turn product ideas into focused Vue and React interfaces without unnecessary complexity.",
+    label: "Mobile architecture",
+    mark: "POS",
+    copy: "I own mobile features end to end: shaping architecture, integrating native iOS and Android capabilities, and resolving production issues.",
   },
   {
-    label: "UI design",
-    icon: "✏️",
-    copy: "I sketch flows in Figma, test the rough edges, and keep the finished screen easy to understand.",
+    label: "Rails & Vue.js",
+    mark: "Rails",
+    copy: "I work beyond the app when a feature needs it, building Ruby on Rails backend changes and Vue.js web interfaces alongside the mobile flow.",
   },
   {
-    label: "Prototyping",
-    icon: "🛠️",
-    copy: "I make working prototypes early so the team can learn from something real instead of guessing.",
+    label: "Product planning",
+    mark: "Plan",
+    copy: "I take feature epics from scope to ship by writing specs, breaking down the work, working through trade-offs, and keeping engineering and design aligned.",
   },
   {
-    label: "AI for development",
-    icon: "✨",
-    copy: "I use AI to explore solutions, review code, handle repetitive work, and turn rough ideas into working prototypes faster.",
+    label: "Product design",
+    mark: "Figma",
+    copy: "I create Figma wireframes and high-fidelity screens, then carry those decisions into implementation so the finished flow stays coherent.",
   },
   {
-    label: "Project planning",
-    icon: "🗺️",
-    copy: "I turn a broad idea into clear milestones, practical tasks, and a build sequence the team can act on.",
-  },
-  {
-    label: "Project delivery",
-    icon: "✅",
-    copy: "I keep scope and progress visible, coordinate across product and engineering, and follow work through to release.",
-  },
-  {
-    label: "Backend work",
-    icon: "⚙️",
-    copy: "I connect apps to APIs and work across backend tasks, Firebase functions, Laravel services, and cloud deployments.",
+    label: "AI-assisted development",
+    mark: "AI",
+    copy: "I use Claude Code, Codex, and structured prompting for feature scoping, Flutter implementation, and debugging, then verify the output before it ships.",
   },
 ];
 
 const experience = [
   {
-    period: "2021 — Now",
+    period: "Jul 2025 — Now",
     role: "Mobile Engineer II",
     company: "EasyStore",
-    copy: "I own mobile work from idea to release, helped ship three production apps to 71,000+ downloads, built native receipt-printer support, and helped new engineers get moving.",
-    tags: ["Flutter", "React Native", "Vue.js", "Figma"],
+    badge: "Promotion",
+    copy: "Promoted to own the EasyStore App POS module end to end, including architecture, feature development, and production issue resolution. I drive feature epics from scope to release, write specs, create Figma wireframes and high-fidelity mockups, contribute to the Vue.js web platform, and introduced Claude Code and Codex practices for scoping, Flutter implementation, and debugging. I also onboarded 3–5 engineers onto the mobile codebase.",
+    tags: ["Flutter", "Vue.js", "Figma", "Claude Code", "Codex"],
   },
   {
-    period: "2020 — 2021",
+    period: "Jul 2021 — Jun 2025",
+    role: "Mobile Engineer I",
+    company: "EasyStore",
+    copy: "Shipped Shopping App, EasyStore, and Project Unite to the App Store and Google Play, reaching 71,000+ combined downloads. I reworked core POS checkout around an offline-first sync model, built native receipt-printer support for iOS and Android, and delivered Ruby on Rails backend changes alongside mobile features.",
+    tags: ["Flutter", "iOS", "Android", "Ruby on Rails"],
+  },
+  {
+    period: "Jan 2021 — Jul 2021",
     role: "Software Engineer",
     company: "Marslab Solution",
-    copy: "In a three-person team, I built and released Ufresh, a Flutter grocery app, working across development, deployment, and app stability.",
-    tags: ["Flutter", "Mobile", "Deployment"],
+    badge: "Promotion",
+    copy: "Promoted from intern and built Ufresh in a three-person team, owning Flutter development and release work. I also worked with React Native at Marslab, improved app stability, and simplified the shopping and purchase journeys.",
+    tags: ["Flutter", "React Native", "Mobile releases"],
+  },
+  {
+    period: "Aug 2020 — Jan 2021",
+    role: "Software Engineer Intern",
+    company: "Marslab Solution",
+    copy: "Built web application features, supported defect testing, and introduced Gitflow to make version control and release collaboration clearer for the team.",
+    tags: ["Web", "Testing", "Gitflow"],
   },
   {
     period: "2019 — 2021",
@@ -79,7 +85,7 @@ const projects = [
     title: "EasyStore Mobile",
     summary: "A merchant app revamp that brings essential store operations into one mobile workspace.",
     problem: "Merchants needed faster access to the everyday tools they used to run their stores.",
-    contribution: "I worked across the Flutter app, web platform, native device features, backend tasks, and product design.",
+    contribution: "I worked across the Flutter app, Vue.js web platform, native device features, Ruby on Rails backend changes, and product design.",
     decision: "I focused on dependable mobile workflows, clear information hierarchy, and reusable patterns that could support future features.",
     result: "Merchants gained a faster, more consistent way to manage essential store operations from their phones.",
     tags: ["Flutter", "iOS & Android", "Vue.js"],
@@ -92,10 +98,10 @@ const projects = [
     title: "Workz2gether",
     summary: "A cross-platform mobile workspace for assignments, task ownership, and progress.",
     problem: "Project members needed a clearer way to see their tasks, stages, and progress away from a desktop.",
-    contribution: "I built the Flutter app for iOS and Android and connected it to a Laravel backend hosted on AWS.",
+    contribution: "I built the Flutter app for iOS and Android and connected its assignment and task flows to the existing Laravel API.",
     decision: "I kept project stages and task status visible in the main flow so progress did not depend on several nested screens.",
     result: "The app brought assignments, ownership, and updates into one straightforward mobile workspace.",
-    tags: ["Flutter", "Laravel", "AWS"],
+    tags: ["Flutter", "iOS & Android", "Laravel API"],
     image: "/projects/workz2gether.png",
     imageAlt: "Workz2gether mobile screens showing project stages and assigned tasks",
   },
@@ -105,10 +111,10 @@ const projects = [
     title: "Chillibuddy",
     summary: "A local-business discovery and loyalty app with games, promotions, and rewards.",
     problem: "Local businesses needed a more engaging way to be discovered and bring customers back.",
-    contribution: "I built the React Native experience with Redux, supported by Firebase Cloud Functions and a React web backend.",
+    contribution: "I built the React Native mobile experience with Redux, including discovery, loyalty, games, promotions, and rewards flows.",
     decision: "Discovery, promotions, and rewards were kept in one mobile flow instead of being split across separate products.",
     result: "Customers could browse nearby offers, join reward activities, and return to participating businesses from one app.",
-    tags: ["React Native", "Redux", "Firebase"],
+    tags: ["React Native", "Redux", "React.js"],
     image: "/projects/chillibuddy.png",
     imageAlt: "Chillibuddy mobile screens showing local food categories and promotions",
   },
@@ -144,7 +150,7 @@ export default function Home() {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
         });
       },
       { threshold: 0.12 },
@@ -285,7 +291,7 @@ export default function Home() {
             </div>
 
             <div className="skill-playground" data-reveal="panel">
-              <div className="skill-tabs" aria-label="What I make">
+              <div className="skill-tabs" aria-label="Core capabilities">
                 {skills.map((skill, index) => (
                   <button
                     key={skill.label}
@@ -294,12 +300,12 @@ export default function Home() {
                     className={activeSkill === index ? "is-selected" : ""}
                     onClick={() => setActiveSkill(index)}
                   >
-                    <span aria-hidden="true">{skill.icon}</span>{skill.label}
+                    <span className="skill-tab-mark" aria-hidden="true">{skill.mark}</span>{skill.label}
                   </button>
                 ))}
               </div>
               <div id="skill-panel" className="skill-panel" aria-live="polite">
-                <span className="skill-emoji" aria-hidden="true">{skills[activeSkill].icon}</span>
+                <span className="skill-mark" aria-hidden="true">{skills[activeSkill].mark}</span>
                 <p>{skills[activeSkill].copy}</p>
               </div>
             </div>
@@ -315,7 +321,10 @@ export default function Home() {
                 <article className="timeline-item" key={`${item.company}-${item.role}`} data-reveal="row">
                   <p className="timeline-period">{item.period}</p>
                   <div>
-                    <h3>{item.role} <span>· {item.company}</span></h3>
+                    <h3>
+                      {item.role} <span>· {item.company}</span>
+                      {item.badge ? <span className="role-badge">{item.badge}</span> : null}
+                    </h3>
                     <p>{item.copy}</p>
                     <ul className="tag-list" aria-label={`${item.company} tools`}>
                       {item.tags.map((tag) => <li key={tag}>{tag}</li>)}

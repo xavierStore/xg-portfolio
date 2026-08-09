@@ -150,9 +150,7 @@ img {
   text-transform: uppercase;
 }
 
-.eyebrow span,
-.skill-tabs span,
-.skill-emoji {
+.eyebrow span {
   font-family: var(--font-emoji);
 }
 
@@ -460,6 +458,16 @@ h2 {
   color: var(--blue-dark);
 }
 
+.skill-tab-mark {
+  min-width: 2rem;
+  color: var(--blue-dark);
+  font-family: var(--font-sans) !important;
+  font-size: 0.62rem;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
 .skill-panel {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -479,16 +487,19 @@ h2 {
   font-size: 1.02rem;
 }
 
-.skill-emoji {
+.skill-mark {
   display: grid;
-  width: 3.5rem;
+  width: 4.25rem;
   height: 3.5rem;
   place-items: center;
   margin-right: 1rem;
   border-radius: 1rem;
   background: var(--white);
   box-shadow: 0 10px 24px rgba(30, 52, 99, 0.08);
-  font-size: 1.6rem;
+  color: var(--blue-dark);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
 }
 
 .timeline {
@@ -521,6 +532,18 @@ h2 {
 .timeline-item h3 span {
   color: var(--muted);
   font-weight: 600;
+}
+
+.timeline-item h3 .role-badge {
+  display: inline-flex;
+  margin-left: 0.65rem;
+  border-radius: 999px;
+  padding: 0.18rem 0.45rem;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 0.62rem;
+  font-weight: 800;
+  vertical-align: 0.12rem;
 }
 
 .timeline-item p:not(.timeline-period) {
@@ -790,7 +813,7 @@ footer p {
 .floating-section-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.45rem 0.72rem;
   border-radius: 999px;
   color: var(--muted);
@@ -953,8 +976,9 @@ footer p {
   }
 
   .section-nav a {
-    display: block;
-    min-height: auto;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
     border-radius: 999px;
     padding: 0.45rem 0.62rem;
     white-space: nowrap;
@@ -983,6 +1007,24 @@ footer p {
 
   .contact-section {
     min-height: auto;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 980px) {
+  .project-list {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 1rem;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #b8c6e7 transparent;
+  }
+
+  .project-card {
+    flex: 0 0 min(78vw, 620px);
+    align-self: flex-start;
+    scroll-snap-align: start;
   }
 }
 

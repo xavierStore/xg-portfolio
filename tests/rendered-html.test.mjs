@@ -24,9 +24,10 @@ test("server-renders Xavier's portfolio", async () => {
   assert.match(html, /EasyStore Mobile/);
   assert.match(html, /Workz2gether/);
   assert.match(html, /Chillibuddy/);
-  assert.match(html, /AI for development/);
-  assert.match(html, /Project planning/);
-  assert.match(html, /Backend work/);
+  assert.match(html, /AI-assisted development/);
+  assert.match(html, /Product planning/);
+  assert.match(html, /Rails &amp; Vue\.js/);
+  assert.match(html, /Mobile Engineer I/);
   assert.match(html, /mailto:goh1406@gmail\.com/);
   assert.match(html, /Xavier_Goh_Resume\.pdf/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
@@ -43,6 +44,7 @@ test("keeps interactions accessible and the starter removed", async () => {
 
   assert.match(page, /^"use client";/);
   assert.match(page, /IntersectionObserver/);
+  assert.match(page, /classList\.toggle\("is-visible", entry\.isIntersecting\)/);
   assert.match(page, /\(current \+ 1\) % words\.length/);
   assert.match(page, /<details/);
   assert.match(page, /<summary/);
@@ -57,7 +59,9 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /\.changing-word span::after/);
   assert.match(css, /\.floating-section-nav/);
   assert.match(css, /animation-timeline:\s*view\(\)/);
-  assert.doesNotMatch(page, /offline-first|seven seconds to one/i);
+  assert.match(css, /scroll-snap-type:\s*x mandatory/);
+  assert.doesNotMatch(page, /seven seconds to one/i);
+  assert.doesNotMatch(page, /Firebase Cloud Functions|AWS Lightsail|cloud deployments/i);
   assert.match(layout, /Xavier Goh — Mobile Software Engineer/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.doesNotMatch(`${page}\n${layout}`, /johor|malaysia|singapore|puchong|payment/i);
