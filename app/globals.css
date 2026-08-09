@@ -120,6 +120,7 @@ img {
   position: sticky;
   top: 0;
   display: flex;
+  container-type: inline-size;
   min-height: 100vh;
   align-self: start;
   flex-direction: column;
@@ -168,26 +169,32 @@ h1 {
   max-width: 700px;
   margin: 0;
   font-size: clamp(3rem, 5.3vw, 6rem);
+  font-size: clamp(2.5rem, 12.5cqi, 6rem);
   font-weight: 820;
   line-height: 0.94;
   letter-spacing: -0.04em;
 }
 
-.changing-word {
-  position: relative;
-  display: inline-grid;
-  min-width: 4.5em;
-  justify-items: end;
-  color: var(--blue);
+.headline-lead,
+.headline-tail {
+  display: block;
 }
 
-.changing-word span {
-  position: relative;
-  width: max-content;
+.headline-tail {
+  display: flex;
+  align-items: baseline;
+  gap: 0.24em;
+  white-space: nowrap;
   animation: word-swap 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.changing-word span::after {
+.changing-word {
+  position: relative;
+  display: inline-block;
+  color: var(--blue);
+}
+
+.changing-word::after {
   position: absolute;
   right: -0.035em;
   bottom: -0.055em;
@@ -1059,11 +1066,7 @@ footer p {
   }
 
   h1 {
-    font-size: clamp(2.75rem, 14vw, 4.2rem);
-  }
-
-  .changing-word {
-    justify-items: start;
+    font-size: clamp(2.3rem, 12.5cqi, 4.2rem);
   }
 
   .hero-actions {

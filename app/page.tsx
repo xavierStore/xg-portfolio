@@ -232,11 +232,11 @@ export default function Home() {
             <h1>
               <span className="sr-only">I like making cool stuff.</span>
               <span aria-hidden="true">
-                I like making{" "}
-                <span className="changing-word">
-                  <span key={words[wordIndex]}>{words[wordIndex]}</span>
-                </span>{" "}
-                stuff.
+                <span className="headline-lead">I like making</span>
+                <span className="headline-tail" key={words[wordIndex]}>
+                  <span className="changing-word">{words[wordIndex]}</span>
+                  <span className="headline-stuff">stuff.</span>
+                </span>
               </span>
             </h1>
             <p className="hero-lede">Mobile apps are my main thing. I also design flows, build for the web, and use AI tools where they genuinely help.</p>
