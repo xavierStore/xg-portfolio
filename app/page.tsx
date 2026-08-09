@@ -121,9 +121,9 @@ const projects = [
 const sections = ["about", "experience", "work", "contact"];
 const portraitMessages = [
   "Hey there 👋",
-  "Nice click.",
-  "Still curious? I like that.",
-  "Thanks for stopping by.",
+  "Nice click ✨",
+  "Still curious? I like that 👀",
+  "Thanks for stopping by ☕",
   "Let’s build something cool.",
 ];
 

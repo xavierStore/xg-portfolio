@@ -48,7 +48,8 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /classList\.toggle\("is-visible", entry\.isIntersecting\)/);
   assert.match(page, /\(current \+ 1\) % words\.length/);
   assert.match(page, /\(current \+ 1\) % portraitMessages\.length/);
-  assert.match(page, /Still curious\? I like that\./);
+  assert.match(page, /Still curious\? I like that 👀/);
+  assert.match(page, /Nice click ✨/);
   assert.match(page, /<details/);
   assert.match(page, /<summary/);
   assert.match(page, /aria-pressed=/);
@@ -63,6 +64,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /\.project-card\[open\]/);
   assert.match(css, /\.changing-word span::after/);
   assert.match(css, /\.speech-bubble[\s\S]*font-family:\s*var\(--font-sans\)[\s\S]*white-space:\s*nowrap/);
+  assert.match(css, /\.social-links a[\s\S]*display:\s*inline-flex[\s\S]*align-items:\s*center/);
   assert.match(css, /\.floating-section-nav/);
   assert.match(css, /animation-timeline:\s*view\(\)/);
   assert.doesNotMatch(css, /scroll-snap-type/);
