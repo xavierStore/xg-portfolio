@@ -1,6 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- local portfolio assets have explicit dimensions */
 
-import { PointerEvent, useCallback, useEffect, useRef, useState } from "react";
+import { PointerEvent, useEffect, useRef, useState } from "react";
 
 const words = ["useful", "thoughtful", "fun", "cool"];
 
@@ -32,21 +33,21 @@ const experience = [
     period: "2021 — Now",
     role: "Mobile Engineer II",
     company: "EasyStore",
-    copy: "I own mobile POS work from idea to release. Along the way, I helped ship three production apps to 71,000+ downloads, improved a core POS task from 7 seconds to 1 second, built native receipt-printer support, and helped new engineers get moving.",
+    copy: "I own mobile work from idea to release, helped ship three production apps to 71,000+ downloads, built native receipt-printer support, and helped new engineers get moving.",
     tags: ["Flutter", "React Native", "Vue.js", "Figma"],
   },
   {
     period: "2020 — 2021",
     role: "Software Engineer",
     company: "Marslab Solution",
-    copy: "In a three-person team, I built and released Ufresh, a grocery app made with Flutter. I worked across development, deployment, app stability, and the everyday details of buying something on a phone.",
+    copy: "In a three-person team, I built and released Ufresh, a Flutter grocery app, working across development, deployment, and app stability.",
     tags: ["Flutter", "Mobile", "Deployment"],
   },
   {
     period: "2019 — 2021",
     role: "Freelance Programmer",
     company: "HUAGE Enterprise",
-    copy: "I turned design specifications into working features, tested releases, fixed client problems, and guided people through new functionality.",
+    copy: "I turned design specifications into working features, tested releases, fixed client issues, and supported people using new functionality.",
     tags: ["Web", "Testing", "Client work"],
   },
 ];
@@ -56,34 +57,40 @@ const projects = [
     id: "easystore",
     number: "01",
     title: "EasyStore Mobile",
-    summary: "Everyday tools for running a store, made faster and easier to use.",
-    details:
-      "I worked across the mobile app, web platform, native device features, backend tasks, and product design. The most satisfying result was reducing a core POS task from seven seconds to one with an offline-first approach.",
+    summary: "A merchant app revamp that brings essential store operations into one mobile workspace.",
+    problem: "Merchants needed faster access to the everyday tools they used to run their stores.",
+    contribution: "I worked across the Flutter app, web platform, native device features, backend tasks, and product design.",
+    decision: "For a core POS flow, I used an offline-first approach instead of waiting on repeated network requests.",
+    result: "The task dropped from seven seconds to one, making a repeated checkout action feel immediate.",
     tags: ["Flutter", "iOS & Android", "Vue.js"],
-    image: "/floating-phone.png",
-    imageAlt: "A soft 3D phone showing a simple mobile interface",
+    image: "/projects/easystore-mobile.png",
+    imageAlt: "EasyStore merchant dashboard shown on tablet and mobile screens",
   },
   {
     id: "workz2gether",
     number: "02",
     title: "Workz2gether",
-    summary: "A cross-platform project space for assignments, tasks, and to-do lists.",
-    details:
-      "I built the Flutter app for iOS and Android and connected it to a Laravel backend. It brought planning, task ownership, and progress into one straightforward mobile workspace.",
+    summary: "A cross-platform mobile workspace for assignments, task ownership, and progress.",
+    problem: "Project members needed a clearer way to see their tasks, stages, and progress away from a desktop.",
+    contribution: "I built the Flutter app for iOS and Android and connected it to a Laravel backend hosted on AWS.",
+    decision: "I kept project stages and task status visible in the main flow so progress did not depend on several nested screens.",
+    result: "The app brought assignments, ownership, and updates into one straightforward mobile workspace.",
     tags: ["Flutter", "Laravel", "AWS"],
-    image: "/stacked-app-windows.png",
-    imageAlt: "A stack of clean 3D application windows",
+    image: "/projects/workz2gether.png",
+    imageAlt: "Workz2gether mobile screens showing project stages and assigned tasks",
   },
   {
     id: "chillibuddy",
     number: "03",
     title: "Chillibuddy",
-    summary: "A food discovery and rewards app built around simple, useful moments.",
-    details:
-      "I used React Native and Redux for the mobile experience, with Firebase Cloud Functions and a React web backend supporting discovery and rewards.",
+    summary: "A local-business discovery and loyalty app with games, promotions, and rewards.",
+    problem: "Local businesses needed a more engaging way to be discovered and bring customers back.",
+    contribution: "I built the React Native experience with Redux, supported by Firebase Cloud Functions and a React web backend.",
+    decision: "Discovery, promotions, and rewards were kept in one mobile flow instead of being split across separate products.",
+    result: "Customers could browse nearby offers, join reward activities, and return to participating businesses from one app.",
     tags: ["React Native", "Redux", "Firebase"],
-    image: "/maker-tools-cluster.png",
-    imageAlt: "A soft 3D cluster of creative software tools",
+    image: "/projects/chillibuddy.png",
+    imageAlt: "Chillibuddy mobile screens showing local food categories and promotions",
   },
 ];
 
@@ -91,41 +98,21 @@ const sections = ["about", "experience", "work", "contact"];
 
 export default function Home() {
   const [wordIndex, setWordIndex] = useState(0);
-  const [cycling, setCycling] = useState(true);
   const [activeSkill, setActiveSkill] = useState(0);
-  const [activeProject, setActiveProject] = useState("easystore");
   const [activeSection, setActiveSection] = useState("about");
   const [showHello, setShowHello] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const portraitRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
 
-  const replayWords = useCallback(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setWordIndex(words.length - 1);
-      setCycling(false);
-      return;
-    }
-    setWordIndex(0);
-    setCycling(true);
-  }, []);
-
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setWordIndex(words.length - 1);
-      setCycling(false);
-      return;
-    }
-    if (!cycling) return;
+    if (wordIndex === words.length - 1) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setTimeout(() => {
-      if (wordIndex === words.length - 1) {
-        setCycling(false);
-        return;
-      }
-      setWordIndex((current) => current + 1);
-    }, wordIndex === words.length - 1 ? 300 : 560);
+      setWordIndex((current) => reduceMotion ? words.length - 1 : current + 1);
+    }, reduceMotion ? 0 : 560);
     return () => window.clearTimeout(timer);
-  }, [cycling, wordIndex]);
+  }, [wordIndex]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -200,18 +187,22 @@ export default function Home() {
       <span className="scroll-progress" ref={progressRef} aria-hidden="true" />
 
       <main className="site-shell">
-        <aside className="hero-panel" aria-label="Introduction">
+        <div className="intro-shell" id="top">
+          <aside className="hero-panel" aria-label="Introduction">
           <div className="hero-copy">
             <a className="name-mark" href="#top" aria-label="Back to the beginning">
               XG<span>.</span>
             </a>
             <p className="eyebrow">Hey, I’m Xavier <span aria-hidden="true">👋</span></p>
             <h1>
-              I like making{" "}
-              <button className="changing-word" onClick={replayWords} aria-label={`Replay word animation. Current word: ${words[wordIndex]}`}>
-                <span key={words[wordIndex]}>{words[wordIndex]}</span>
-              </button>{" "}
-              stuff.
+              <span className="sr-only">I like making cool stuff.</span>
+              <span aria-hidden="true">
+                I like making{" "}
+                <span className="changing-word">
+                  <span key={words[wordIndex]}>{words[wordIndex]}</span>
+                </span>{" "}
+                stuff.
+              </span>
             </h1>
             <p className="hero-lede">Mobile apps are my main thing. I also design interfaces and build for the web.</p>
 
@@ -241,7 +232,7 @@ export default function Home() {
               <span className={`speech-bubble ${showHello ? "is-showing" : ""}`} aria-live="polite">
                 {showHello ? "Hey there 👋" : ""}
               </span>
-              <img src="/xavier-avatar.jpg" alt="Memoji-style portrait of Xavier" />
+              <img src="/xavier-avatar.jpg" alt="Memoji-style portrait of Xavier" width="1254" height="1254" />
               <span className="portrait-hint" aria-hidden="true">tap me</span>
             </div>
           </div>
@@ -259,9 +250,8 @@ export default function Home() {
             <a href="https://www.linkedin.com/in/xavier-goh1406" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="/Xavier_Goh_Resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
           </div>
-        </aside>
+          </aside>
 
-        <div className="content-column">
           <section id="about" className="content-section intro-section" aria-labelledby="about-title">
             <p className="section-kicker" data-reveal>About</p>
             <div data-reveal>
@@ -272,15 +262,12 @@ export default function Home() {
             </div>
 
             <div className="skill-playground" data-reveal>
-              <div className="skill-tabs" role="tablist" aria-label="What I make">
+              <div className="skill-tabs" aria-label="What I make">
                 {skills.map((skill, index) => (
                   <button
                     key={skill.label}
                     type="button"
-                    role="tab"
-                    aria-selected={activeSkill === index}
-                    aria-controls="skill-panel"
-                    id={`skill-${index}`}
+                    aria-pressed={activeSkill === index}
                     className={activeSkill === index ? "is-selected" : ""}
                     onClick={() => setActiveSkill(index)}
                   >
@@ -288,13 +275,15 @@ export default function Home() {
                   </button>
                 ))}
               </div>
-              <div id="skill-panel" className="skill-panel" role="tabpanel" aria-labelledby={`skill-${activeSkill}`} tabIndex={0}>
+              <div id="skill-panel" className="skill-panel" aria-live="polite">
                 <span className="skill-emoji" aria-hidden="true">{skills[activeSkill].icon}</span>
                 <p>{skills[activeSkill].copy}</p>
               </div>
             </div>
           </section>
+        </div>
 
+        <div className="story-column">
           <section id="experience" className="content-section" aria-labelledby="experience-title">
             <p className="section-kicker" data-reveal>Experience</p>
             <h2 id="experience-title" data-reveal>Good work, shipped.</h2>
@@ -318,41 +307,33 @@ export default function Home() {
             <p className="section-kicker" data-reveal>Selected work</p>
             <h2 id="work-title" data-reveal>A few things I’ve enjoyed making.</h2>
             <div className="project-list">
-              {projects.map((project) => {
-                const isOpen = activeProject === project.id;
-                return (
-                  <article className={`project-card project-${project.id} ${isOpen ? "is-open" : ""}`} key={project.id} data-reveal>
-                    <button
-                      className="project-toggle"
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`${project.id}-details`}
-                      onClick={() => setActiveProject(isOpen ? "" : project.id)}
-                    >
-                      <span className="project-number">{project.number}</span>
-                      <span className="project-heading">
-                        <span className="project-title">{project.title}</span>
-                        <span className="project-summary">{project.summary}</span>
-                      </span>
-                      <span className="project-plus" aria-hidden="true">+</span>
-                    </button>
+              {projects.map((project) => (
+                <details className={`project-card project-${project.id}`} key={project.id} data-reveal>
+                  <summary className="project-toggle">
+                    <span className="project-number">{project.number}</span>
+                    <span className="project-heading">
+                      <span className="project-title">{project.title}</span>
+                      <span className="project-summary">{project.summary}</span>
+                    </span>
+                    <span className="project-plus" aria-hidden="true">+</span>
+                    <span className="project-preview">
+                      <img src={project.image} alt={project.imageAlt} width="1400" height="1400" loading="lazy" />
+                    </span>
+                  </summary>
 
-                    <div className="project-details" id={`${project.id}-details`}>
-                      <div className="project-details-inner">
-                        <div className="project-copy">
-                          <p>{project.details}</p>
-                          <ul className="tag-list" aria-label={`${project.title} tools`}>
-                            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                          </ul>
-                        </div>
-                        <div className="project-art">
-                          <img src={project.image} alt={project.imageAlt} />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+                  <div className="project-details">
+                    <dl className="project-story">
+                      <div><dt>Problem</dt><dd>{project.problem}</dd></div>
+                      <div><dt>My part</dt><dd>{project.contribution}</dd></div>
+                      <div><dt>Key decision</dt><dd>{project.decision}</dd></div>
+                      <div><dt>Result</dt><dd>{project.result}</dd></div>
+                    </dl>
+                    <ul className="tag-list" aria-label={`${project.title} tools`}>
+                      {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                    </ul>
+                  </div>
+                </details>
+              ))}
             </div>
           </section>
 

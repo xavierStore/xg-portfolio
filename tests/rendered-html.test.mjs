@@ -40,12 +40,24 @@ test("keeps interactions accessible and the starter removed", async () => {
 
   assert.match(page, /^"use client";/);
   assert.match(page, /IntersectionObserver/);
-  assert.match(page, /aria-expanded=/);
-  assert.match(page, /role="tablist"/);
+  assert.match(page, /<details/);
+  assert.match(page, /<summary/);
+  assert.match(page, /aria-pressed=/);
   assert.match(page, /prefers-reduced-motion/);
+  assert.match(page, /projects\/easystore-mobile\.png/);
+  assert.match(page, /projects\/workz2gether\.png/);
+  assert.match(page, /projects\/chillibuddy\.png/);
+  assert.doesNotMatch(page, /activeProject|floating-phone|stacked-app-windows|maker-tools-cluster/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /\.project-card\[open\]/);
+  assert.match(css, /\.changing-word span::after/);
   assert.match(layout, /Xavier Goh — Mobile Software Engineer/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.doesNotMatch(`${page}\n${layout}`, /johor|malaysia|singapore|puchong|payment/i);
-  await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
+  await Promise.all([
+    access(new URL("../public/projects/easystore-mobile.png", import.meta.url)),
+    access(new URL("../public/projects/workz2gether.png", import.meta.url)),
+    access(new URL("../public/projects/chillibuddy.png", import.meta.url)),
+    assert.rejects(access(new URL("../app/_sites-preview", import.meta.url))),
+  ]);
 });
