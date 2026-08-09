@@ -37,7 +37,7 @@ test("server-renders Xavier's portfolio", async () => {
 
 test("keeps interactions accessible and the starter removed", async () => {
   const [page, layout, css, packageJson] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/portfolio.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
@@ -55,11 +55,11 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /<summary/);
   assert.match(page, /aria-pressed=/);
   assert.match(page, /prefers-reduced-motion/);
-  assert.match(page, /projects\/easystore-mobile\.png/);
-  assert.match(page, /projects\/workz2gether\.png/);
-  assert.match(page, /projects\/chillibuddy\.png/);
-  assert.match(page, /xavier-genmoji\.png/);
-  assert.match(page, /xavier-portrait\.png/);
+  assert.match(page, /image: "projects\/easystore-mobile\.png"/);
+  assert.match(page, /image: "projects\/workz2gether\.png"/);
+  assert.match(page, /image: "projects\/chillibuddy\.png"/);
+  assert.match(page, /src="xavier-genmoji\.png"/);
+  assert.match(page, /src="xavier-portrait\.png"/);
   assert.doesNotMatch(page, /activeProject|floating-phone|stacked-app-windows|maker-tools-cluster/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-card\[open\]/);
@@ -90,4 +90,20 @@ test("keeps interactions accessible and the starter removed", async () => {
     access(new URL("../public/xavier-portrait.png", import.meta.url)),
     assert.rejects(access(new URL("../app/_sites-preview", import.meta.url))),
   ]);
+});
+
+test("keeps GitHub Pages deployment static and repository-path safe", async () => {
+  const [readme, nextConfig, workflow, page] = await Promise.all([
+    readFile(new URL("../README.md", import.meta.url), "utf8"),
+    readFile(new URL("../next.config.ts", import.meta.url), "utf8"),
+    readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8"),
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+  ]);
+
+  assert.doesNotMatch(readme, /chatgpt|openai|sites/i);
+  assert.match(nextConfig, /assetPrefix: isGitHubPages \? "\/xg-portfolio"/);
+  assert.match(nextConfig, /output: isGitHubPages \? "export"/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /path: dist\/client/);
+  assert.match(page, /export const dynamic = "force-static"/);
 });
