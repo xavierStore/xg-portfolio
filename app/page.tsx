@@ -259,7 +259,7 @@ export default function Home() {
               <span className={`speech-bubble ${showHello ? "is-showing" : ""}`} aria-live="polite">
                 {showHello ? "Hey there 👋" : ""}
               </span>
-              <img src="/xavier-avatar.jpg" alt="Memoji-style portrait of Xavier" width="1254" height="1254" />
+              <img src="/xavier-genmoji.png" alt="Genmoji-style portrait of Xavier in a beige blazer" width="900" height="900" />
               <span className="portrait-hint" aria-hidden="true">tap me</span>
             </div>
           </div>
@@ -312,8 +312,21 @@ export default function Home() {
 
         <div className="story-column">
           <section id="experience" className="content-section" aria-labelledby="experience-title">
-            <p className="section-kicker" data-reveal="label">Experience</p>
-            <h2 id="experience-title" data-reveal="heading">Good work, shipped.</h2>
+            <div className="experience-heading">
+              <div>
+                <p className="section-kicker" data-reveal="label">Experience</p>
+                <h2 id="experience-title" data-reveal="heading">Good work, shipped.</h2>
+              </div>
+              <figure className="experience-portrait" data-reveal="portrait">
+                <img
+                  src="/xavier-portrait.png"
+                  alt="Xavier wearing a beige blazer and white shirt"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
             <div className="timeline">
               {experience.map((item) => (
                 <article className="timeline-item" key={`${item.company}-${item.role}`} data-reveal="row">

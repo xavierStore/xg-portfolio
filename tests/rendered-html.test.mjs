@@ -53,6 +53,8 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /projects\/easystore-mobile\.png/);
   assert.match(page, /projects\/workz2gether\.png/);
   assert.match(page, /projects\/chillibuddy\.png/);
+  assert.match(page, /xavier-genmoji\.png/);
+  assert.match(page, /xavier-portrait\.png/);
   assert.doesNotMatch(page, /activeProject|floating-phone|stacked-app-windows|maker-tools-cluster/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-card\[open\]/);
@@ -71,6 +73,8 @@ test("keeps interactions accessible and the starter removed", async () => {
     access(new URL("../public/projects/easystore-mobile.png", import.meta.url)),
     access(new URL("../public/projects/workz2gether.png", import.meta.url)),
     access(new URL("../public/projects/chillibuddy.png", import.meta.url)),
+    access(new URL("../public/xavier-genmoji.png", import.meta.url)),
+    access(new URL("../public/xavier-portrait.png", import.meta.url)),
     assert.rejects(access(new URL("../app/_sites-preview", import.meta.url))),
   ]);
 });

@@ -501,6 +501,27 @@ h2 {
   margin-top: 3rem;
 }
 
+.experience-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 240px);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.experience-portrait {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: 1rem;
+  background: #f1efec;
+}
+
+.experience-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .timeline-item {
   display: grid;
   grid-template-columns: minmax(95px, 0.28fr) 1fr;
@@ -842,10 +863,19 @@ footer p {
     transform: translateY(12px) scale(0.99);
   }
 
+  .motion-ready [data-reveal="portrait"] {
+    clip-path: inset(12% 0 0);
+    transform: translateY(18px);
+  }
+
   .motion-ready [data-reveal].is-visible {
     filter: blur(0);
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .motion-ready [data-reveal="portrait"].is-visible {
+    clip-path: inset(0);
   }
 
   .motion-ready .project-card[data-reveal].is-visible:hover,
@@ -991,6 +1021,14 @@ footer p {
   .contact-section {
     min-height: auto;
   }
+
+  .experience-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-portrait {
+    width: min(320px, 72vw);
+  }
 }
 
 @media (max-width: 620px) {
@@ -1056,6 +1094,11 @@ footer p {
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 0.4rem;
+  }
+
+  .experience-portrait {
+    width: 100%;
+    max-width: 300px;
   }
 
   .project-toggle {
