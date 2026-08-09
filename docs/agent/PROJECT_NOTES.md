@@ -12,6 +12,7 @@
 
 ## Recurring Blockers And Pitfalls
 - Repository Pages require the `/xg-portfolio` asset prefix. Source: [GitHub Pages hosting](features/github-pages-hosting.md).
+- Vinext includes the asset prefix in its static output directory; flatten `_next` before uploading the Pages artifact. Source: [GitHub Pages hosting](features/github-pages-hosting.md).
 
 ## Feature Notes Index
 - [GitHub Pages hosting](features/github-pages-hosting.md): Static export and automatic Pages deployment.

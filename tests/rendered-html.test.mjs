@@ -93,11 +93,12 @@ test("keeps interactions accessible and the starter removed", async () => {
 });
 
 test("keeps GitHub Pages deployment static and repository-path safe", async () => {
-  const [readme, nextConfig, workflow, page] = await Promise.all([
+  const [readme, nextConfig, workflow, page, packageJson] = await Promise.all([
     readFile(new URL("../README.md", import.meta.url), "utf8"),
     readFile(new URL("../next.config.ts", import.meta.url), "utf8"),
     readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8"),
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
   assert.doesNotMatch(readme, /chatgpt|openai|sites/i);
@@ -105,5 +106,6 @@ test("keeps GitHub Pages deployment static and repository-path safe", async () =
   assert.match(nextConfig, /output: isGitHubPages \? "export"/);
   assert.match(workflow, /actions\/deploy-pages@v4/);
   assert.match(workflow, /path: dist\/client/);
+  assert.match(packageJson, /mv dist\/client\/xg-portfolio\/_next dist\/client\/_next/);
   assert.match(page, /export const dynamic = "force-static"/);
 });
