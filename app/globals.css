@@ -460,11 +460,8 @@ h2 {
 
 .skill-tab-mark {
   min-width: 2rem;
-  color: var(--blue-dark);
-  font-family: var(--font-sans) !important;
-  font-size: 0.62rem;
-  font-weight: 850;
-  letter-spacing: -0.01em;
+  font-family: var(--font-emoji);
+  font-size: 1rem;
   text-align: center;
 }
 
@@ -496,10 +493,8 @@ h2 {
   border-radius: 1rem;
   background: var(--white);
   box-shadow: 0 10px 24px rgba(30, 52, 99, 0.08);
-  color: var(--blue-dark);
-  font-size: 0.72rem;
-  font-weight: 850;
-  letter-spacing: -0.02em;
+  font-family: var(--font-emoji);
+  font-size: 1.6rem;
 }
 
 .timeline {

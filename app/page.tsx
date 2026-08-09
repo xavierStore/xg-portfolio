@@ -8,33 +8,33 @@ const words = ["useful", "thoughtful", "fun", "cool"];
 const skills = [
   {
     label: "Mobile engineering",
-    mark: "Mobile",
-    copy: "I build and maintain production Flutter and React Native apps, from core product flows and state management through App Store and Google Play releases.",
+    mark: "📱",
+    copy: "I build Flutter and React Native apps that feel quick, clear, and nice to use—from the first rough flow all the way to the app stores.",
   },
   {
     label: "Mobile architecture",
-    mark: "POS",
-    copy: "I own mobile features end to end: shaping architecture, integrating native iOS and Android capabilities, and resolving production issues.",
+    mark: "🧩",
+    copy: "I enjoy the tricky mobile bits: app structure, native iOS and Android features, and those production bugs that always show up at the worst time.",
   },
   {
     label: "Rails & Vue.js",
-    mark: "Rails",
-    copy: "I work beyond the app when a feature needs it, building Ruby on Rails backend changes and Vue.js web interfaces alongside the mobile flow.",
+    mark: "🧰",
+    copy: "If a mobile feature needs a Rails change or a Vue.js screen, I’m happy to follow it across the stack and get the whole thing working together.",
   },
   {
     label: "Product planning",
-    mark: "Plan",
-    copy: "I take feature epics from scope to ship by writing specs, breaking down the work, working through trade-offs, and keeping engineering and design aligned.",
+    mark: "🗺️",
+    copy: "I turn big feature ideas into specs, smaller tasks, and a plan the team can actually build—without too much hand-waving.",
   },
   {
     label: "Product design",
-    mark: "Figma",
-    copy: "I create Figma wireframes and high-fidelity screens, then carry those decisions into implementation so the finished flow stays coherent.",
+    mark: "✏️",
+    copy: "I sketch flows in Figma, make them look good, and keep polishing until the shipped screen still feels like the original idea.",
   },
   {
     label: "AI-assisted development",
-    mark: "AI",
-    copy: "I use Claude Code, Codex, and structured prompting for feature scoping, Flutter implementation, and debugging, then verify the output before it ships.",
+    mark: "🤖",
+    copy: "I use Claude Code, Codex, and good prompts to scope features, write Flutter code, and debug faster—then I check the work like I would any teammate’s.",
   },
 ];
 
