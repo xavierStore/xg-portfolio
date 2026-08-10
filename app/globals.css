@@ -655,33 +655,75 @@ h2 {
   place-items: center;
 }
 
-.project-phone-fallback img {
-  width: 42%;
+.project-phone-fallback-device {
+  position: relative;
+  width: 38%;
   height: 72%;
   border: 7px solid var(--ink);
   border-radius: 1.2rem;
-  object-fit: cover;
+  background: var(--ink);
   box-shadow: 0 8px 0 rgba(23, 67, 179, 0.12);
   transform: rotate(-5deg);
 }
 
-.project-phone-stage.is-ready .project-phone-fallback {
-  display: none;
+.project-phone-fallback-screen {
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: #f8faff;
 }
 
-.project-phone-stage figcaption {
+.project-phone-fallback-screen span {
   position: absolute;
-  z-index: 2;
-  right: 0.8rem;
-  bottom: 0.7rem;
-  left: 0.8rem;
-  overflow: hidden;
-  color: #4b5565;
-  font-size: 0.68rem;
-  font-weight: 750;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: block;
+}
+
+.fallback-header {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 18%;
+  background: var(--blue);
+}
+
+.fallback-feature {
+  top: 28%;
+  right: 12%;
+  left: 12%;
+  height: 22%;
+  border-radius: 0.35rem;
+  background: #e6eeff;
+}
+
+.fallback-card {
+  top: 58%;
+  width: 34%;
+  height: 22%;
+  border-radius: 0.3rem;
+  background: var(--white);
+  box-shadow: 0 4px 0 #dbe6ff;
+}
+
+.fallback-card-left {
+  left: 12%;
+}
+
+.fallback-card-right {
+  right: 12%;
+}
+
+.fallback-home {
+  right: 34%;
+  bottom: 4%;
+  left: 34%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.project-phone-stage.is-ready .project-phone-fallback {
+  display: none;
 }
 
 .project-card {

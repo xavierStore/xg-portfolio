@@ -119,8 +119,6 @@ const projects = [
   },
 ];
 
-const projectPhoneScreens = projects.map(({ id, title, image, imageAlt }) => ({ id, title, image, imageAlt }));
-
 const sections = ["about", "experience", "work", "contact"];
 const portraitMessages = [
   "Hey there 👋",
@@ -362,11 +360,11 @@ export default function Portfolio() {
                 <p className="section-kicker" data-reveal="label">Selected work</p>
                 <h2 id="work-title" data-reveal="heading">A few things I’ve enjoyed making.</h2>
               </div>
-              <ProjectPhone screens={projectPhoneScreens} />
+              <ProjectPhone />
             </div>
             <div className="project-list">
               {projects.map((project) => (
-                <details className={`project-card project-${project.id}`} key={project.id} data-project-id={project.id} data-reveal="project">
+                <details className={`project-card project-${project.id}`} key={project.id} data-reveal="project">
                   <summary className="project-toggle">
                     <span className="project-number">{project.number}</span>
                     <span className="project-heading">

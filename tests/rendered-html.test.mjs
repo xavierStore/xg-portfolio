@@ -67,14 +67,15 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /className="headline-lead">I like making/);
   assert.match(page, /className="changing-word" key=/);
   assert.match(page, /className="headline-stuff">stuff\./);
-  assert.match(page, /<ProjectPhone screens=\{projectPhoneScreens\}/);
-  assert.match(page, /data-project-id=\{project\.id\}/);
+  assert.match(page, /<ProjectPhone \/>/);
   assert.match(css, /container-type:\s*inline-size/);
   assert.match(css, /\.project-phone-stage/);
   assert.match(css, /\.project-phone-fallback/);
+  assert.match(css, /\.project-phone-fallback-device/);
   assert.match(projectPhone, /import\("three"\)/);
   assert.match(projectPhone, /prefers-reduced-motion: no-preference/);
-  assert.match(projectPhone, /data-project-id/);
+  assert.match(projectPhone, /camera\.position\.set\(0, 0\.1, 7\.8\)/);
+  assert.doesNotMatch(projectPhone, /TextureLoader|projects\//);
   assert.match(projectPhone, /window\.cancelAnimationFrame/);
   assert.match(css, /\.headline-tail[\s\S]*display:\s*flex[\s\S]*align-items:\s*baseline[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.changing-word::after/);

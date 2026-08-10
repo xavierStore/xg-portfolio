@@ -4,7 +4,7 @@
 - Add one restrained interactive 3D phone to the project showcase and publish it to the existing private Sites preview first.
 
 ## Scope
-- In scope: one Three.js phone, project-aware screen changes, gentle pointer motion, responsive fallback, reduced-motion behavior, and Sites deployment.
+- In scope: one fully visible Three.js phone, a generic app interface, gentle pointer motion, responsive fallback, reduced-motion behavior, and Sites deployment.
 - Out of scope: additional 3D objects, GitHub Pages deployment, project-content changes, and visual changes elsewhere on the page.
 
 ## Discovered Context
@@ -13,25 +13,26 @@
 
 ## Assumptions
 - 2026-08-10: One contained 3D moment is enough; keeping the rest of the page unchanged avoids overwhelming normal visitors.
-- 2026-08-10: Tablet and mobile use a still project image instead of WebGL to protect clarity and performance.
+- 2026-08-10: Tablet and mobile use a still generic phone instead of WebGL to protect clarity and performance.
 
 ## Questions And Answers
 - 2026-08-10: Should the restrained 3D phone be implemented? The user approved it and requested the Sites version first.
 
 ## Decisions
 - 2026-08-10: Use raw Three.js rather than a React wrapper so the effect adds only one runtime dependency and stays locally contained.
-- 2026-08-10: Change the phone screen as project cards enter the viewport; do not make the 3D element sticky.
+- 2026-08-10: Keep the phone independent from the project cards and do not make the 3D element sticky.
 
 ## Blockers
 
 ## Implementation Notes
-- 2026-08-10: Added a lazily loaded raw Three.js scene built from simple phone geometry and the existing local project images.
-- 2026-08-10: The phone updates as project cards enter view, pauses while offscreen, and falls back to a still CSS phone on tablet, mobile, reduced-motion, or WebGL failure.
+- 2026-08-10: Added a lazily loaded raw Three.js scene built from simple phone geometry and a generic blue-and-white app interface.
+- 2026-08-10: The phone pauses while offscreen and falls back to a still CSS phone on tablet, mobile, reduced-motion, or WebGL failure.
 
 ## Validation
 - 2026-08-10: `npm test` passed the production build and all rendered-page checks; Three.js remains a separate lazy chunk.
 
 ## Review And Feedback
+- 2026-08-10: The first version cropped the device and made the real project screenshot hard to read. Replaced it with a fully framed generic 3D phone.
 
 ## Reusable Learnings
 

@@ -2,17 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type ProjectPhoneScreen = {
-  id: string;
-  title: string;
-  image: string;
-  imageAlt: string;
-};
-
-export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[] }) {
+export default function ProjectPhone() {
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -33,7 +25,7 @@ export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[
 
           const scene = new THREE.Scene();
           const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 100);
-          camera.position.set(0, 0.1, 5.5);
+          camera.position.set(0, 0.1, 7.8);
 
           const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -78,18 +70,30 @@ export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[
           body.castShadow = true;
           phone.add(body);
 
-          const loader = new THREE.TextureLoader();
-          const textures = screens.map((screen) => {
-            const texture = loader.load(screen.image);
-            texture.colorSpace = THREE.SRGBColorSpace;
-            texture.repeat.set(0.48, 1);
-            texture.offset.set(0.26, 0);
-            return texture;
-          });
-          const screenMaterial = new THREE.MeshBasicMaterial({ map: textures[0] });
-          const display = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 3.08), screenMaterial);
-          display.position.z = 0.16;
-          phone.add(display);
+          const addPanel = (width: number, height: number, x: number, y: number, color: number, z = 0.17) => {
+            const panel = new THREE.Mesh(
+              new THREE.PlaneGeometry(width, height),
+              new THREE.MeshBasicMaterial({ color }),
+            );
+            panel.position.set(x, y, z);
+            phone.add(panel);
+            return panel;
+          };
+
+          addPanel(1.48, 3.08, 0, 0, 0xf8faff, 0.16);
+          addPanel(1.48, 0.54, 0, 1.27, 0x275ee7);
+          addPanel(0.58, 0.07, -0.2, 1.28, 0xffffff, 0.18);
+          addPanel(1.16, 0.72, 0, 0.48, 0xe6eeff);
+          addPanel(0.72, 0.08, -0.16, 0.68, 0x1743b3, 0.18);
+          addPanel(0.92, 0.05, -0.06, 0.49, 0x9db7f5, 0.18);
+          addPanel(0.52, 0.74, -0.3, -0.5, 0xffffff);
+          addPanel(0.52, 0.74, 0.3, -0.5, 0xffffff);
+          addPanel(0.3, 0.07, -0.3, -0.27, 0x275ee7, 0.18);
+          addPanel(0.3, 0.07, 0.3, -0.27, 0x1743b3, 0.18);
+          addPanel(0.36, 0.04, -0.3, -0.47, 0xc4d4f8, 0.18);
+          addPanel(0.36, 0.04, 0.3, -0.47, 0xc4d4f8, 0.18);
+          addPanel(1.04, 0.08, 0, -1.18, 0xd9e4fb);
+          addPanel(0.42, 0.045, 0, -1.44, 0x12151b, 0.18);
 
           const speaker = new THREE.Mesh(
             new THREE.BoxGeometry(0.28, 0.025, 0.02),
@@ -120,9 +124,8 @@ export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[
           keyLight.castShadow = true;
           scene.add(keyLight);
 
-          let targetX = 0.06;
-          let targetY = -0.2;
-          let transitionTilt = 0;
+          let targetX = 0.04;
+          let targetY = -0.16;
           let frame = 0;
 
           const resize = () => {
@@ -138,43 +141,20 @@ export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[
 
           const movePhone = (event: PointerEvent) => {
             const bounds = stage.getBoundingClientRect();
-            targetY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.42;
-            targetX = -((event.clientY - bounds.top) / bounds.height - 0.5) * 0.2;
+            targetY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.34;
+            targetX = -((event.clientY - bounds.top) / bounds.height - 0.5) * 0.16;
           };
           const resetPhone = () => {
-            targetX = 0.06;
-            targetY = -0.2;
+            targetX = 0.04;
+            targetY = -0.16;
           };
           stage.addEventListener("pointermove", movePhone);
           stage.addEventListener("pointerleave", resetPhone);
 
-          let currentScreen = 0;
-          const showScreen = (index: number) => {
-            if (index === currentScreen || !textures[index]) return;
-            currentScreen = index;
-            screenMaterial.map = textures[index];
-            screenMaterial.needsUpdate = true;
-            transitionTilt = index % 2 === 0 ? -0.08 : 0.08;
-            setActiveIndex(index);
-          };
-          const projectObserver = new IntersectionObserver(
-            (entries) => {
-              const visible = entries.find((entry) => entry.isIntersecting);
-              if (!visible) return;
-              const id = visible.target.getAttribute("data-project-id");
-              const index = screens.findIndex((screen) => screen.id === id);
-              if (index >= 0) showScreen(index);
-            },
-            { rootMargin: "-18% 0px -55%", threshold: [0.05, 0.3] },
-          );
-          document.querySelectorAll<HTMLElement>("[data-project-id]").forEach((card) => projectObserver.observe(card));
-
           const animate = (time: number) => {
             phone.rotation.x += (targetX - phone.rotation.x) * 0.06;
             phone.rotation.y += (targetY - phone.rotation.y) * 0.06;
-            phone.rotation.z += (transitionTilt - phone.rotation.z) * 0.08;
             phone.position.y = Math.sin(time * 0.0011) * 0.045;
-            transitionTilt *= 0.92;
             renderer.render(scene, camera);
             frame = window.requestAnimationFrame(animate);
           };
@@ -194,11 +174,9 @@ export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[
           destroy = () => {
             if (frame) window.cancelAnimationFrame(frame);
             visibilityObserver.disconnect();
-            projectObserver.disconnect();
             resizeObserver.disconnect();
             stage.removeEventListener("pointermove", movePhone);
             stage.removeEventListener("pointerleave", resetPhone);
-            textures.forEach((texture) => texture.dispose());
             scene.traverse((object) => {
               if (!(object instanceof THREE.Mesh)) return;
               object.geometry.dispose();
@@ -219,17 +197,23 @@ export default function ProjectPhone({ screens }: { screens: ProjectPhoneScreen[
       loadObserver.disconnect();
       destroy();
     };
-  }, [screens]);
-
-  const activeScreen = screens[activeIndex] ?? screens[0];
+  }, []);
 
   return (
     <figure className={`project-phone-stage${isReady ? " is-ready" : ""}`} ref={stageRef} data-reveal="phone">
       <div className="project-phone-canvas" ref={canvasRef} />
       <div className="project-phone-fallback" aria-hidden="true">
-        <img src={activeScreen.image} alt="" width="1400" height="1400" />
+        <div className="project-phone-fallback-device">
+          <div className="project-phone-fallback-screen">
+            <span className="fallback-header" />
+            <span className="fallback-feature" />
+            <span className="fallback-card fallback-card-left" />
+            <span className="fallback-card fallback-card-right" />
+            <span className="fallback-home" />
+          </div>
+        </div>
       </div>
-      <figcaption aria-live="polite">On screen: {activeScreen.title}</figcaption>
+      <figcaption className="sr-only">Interactive 3D mobile phone model</figcaption>
     </figure>
   );
 }
