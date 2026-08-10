@@ -77,6 +77,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.doesNotMatch(page, /activeProject|floating-phone|stacked-app-windows|maker-tools-cluster/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-row/);
+  assert.match(css, /\.project-row\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /\.image-dialog::backdrop/);
   assert.match(css, /\.image-dialog\[open\][\s\S]*display:\s*grid/);
   assert.match(css, /\.project-gallery\.gallery-3\.project-gallery-shopping-app figure:first-child/);
