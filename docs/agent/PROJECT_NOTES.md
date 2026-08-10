@@ -16,6 +16,7 @@
 
 ## Feature Notes Index
 - [GitHub Pages hosting](features/github-pages-hosting.md): Static export and automatic Pages deployment.
+- [Project phone 3D](features/project-phone-3d.md): One restrained Three.js phone for the project showcase.
 
 ## Approved Reusable Learnings
 

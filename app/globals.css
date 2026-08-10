@@ -600,6 +600,90 @@ h2 {
   margin-top: 3rem;
 }
 
+.work-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.project-phone-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 1rem;
+  background: #f1f5ff;
+  isolation: isolate;
+}
+
+.project-phone-stage::before {
+  position: absolute;
+  inset: 12% 14%;
+  border-radius: 50%;
+  content: "";
+  background: rgba(39, 94, 231, 0.1);
+  filter: blur(24px);
+}
+
+.project-phone-canvas,
+.project-phone-fallback {
+  position: absolute;
+  inset: 0;
+}
+
+.project-phone-canvas {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.project-phone-stage.is-ready .project-phone-canvas {
+  opacity: 1;
+}
+
+.project-phone-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.project-phone-fallback {
+  display: grid;
+  z-index: 1;
+  place-items: center;
+}
+
+.project-phone-fallback img {
+  width: 42%;
+  height: 72%;
+  border: 7px solid var(--ink);
+  border-radius: 1.2rem;
+  object-fit: cover;
+  box-shadow: 0 8px 0 rgba(23, 67, 179, 0.12);
+  transform: rotate(-5deg);
+}
+
+.project-phone-stage.is-ready .project-phone-fallback {
+  display: none;
+}
+
+.project-phone-stage figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 0.8rem;
+  bottom: 0.7rem;
+  left: 0.8rem;
+  overflow: hidden;
+  color: #4b5565;
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .project-card {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -954,6 +1038,14 @@ footer p {
 @media (max-width: 980px) {
   .floating-section-nav {
     display: none;
+  }
+
+  .work-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .project-phone-stage {
+    width: min(360px, 100%);
   }
 
   .intro-shell {

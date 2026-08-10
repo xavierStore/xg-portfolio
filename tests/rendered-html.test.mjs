@@ -36,11 +36,12 @@ test("server-renders Xavier's portfolio", async () => {
 });
 
 test("keeps interactions accessible and the starter removed", async () => {
-  const [page, layout, css, packageJson] = await Promise.all([
+  const [page, layout, css, packageJson, projectPhone] = await Promise.all([
     readFile(new URL("../app/portfolio.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../app/project-phone.tsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(page, /^"use client";/);
@@ -66,7 +67,15 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /className="headline-lead">I like making/);
   assert.match(page, /className="changing-word" key=/);
   assert.match(page, /className="headline-stuff">stuff\./);
+  assert.match(page, /<ProjectPhone screens=\{projectPhoneScreens\}/);
+  assert.match(page, /data-project-id=\{project\.id\}/);
   assert.match(css, /container-type:\s*inline-size/);
+  assert.match(css, /\.project-phone-stage/);
+  assert.match(css, /\.project-phone-fallback/);
+  assert.match(projectPhone, /import\("three"\)/);
+  assert.match(projectPhone, /prefers-reduced-motion: no-preference/);
+  assert.match(projectPhone, /data-project-id/);
+  assert.match(projectPhone, /window\.cancelAnimationFrame/);
   assert.match(css, /\.headline-tail[\s\S]*display:\s*flex[\s\S]*align-items:\s*baseline[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.changing-word::after/);
   assert.doesNotMatch(css, /\.changing-word[\s\S]{0,160}min-width/);
@@ -81,6 +90,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.doesNotMatch(`${page}\n${layout}`, /—/);
   assert.doesNotMatch(page, /badge:\s*"Promotion"|Promoted to|Promoted from/i);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
+  assert.match(packageJson, /"three":/);
   assert.doesNotMatch(`${page}\n${layout}`, /johor|malaysia|singapore|puchong|payment/i);
   await Promise.all([
     access(new URL("../public/projects/easystore-mobile.png", import.meta.url)),
