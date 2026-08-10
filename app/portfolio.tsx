@@ -119,9 +119,9 @@ const projects = [
     result: "EasyStore merchants gained a mobile shopping channel that felt focused, familiar, and ready for repeat purchases.",
     tags: ["Flutter", "Mobile commerce", "iOS & Android", "App releases"],
     images: [
-      { src: "projects/shopping-products.png", alt: "Shopping App product-browsing illustration", caption: "Browse products" },
-      { src: "projects/shopping-checkout.png", alt: "Shopping App cart and checkout illustration", caption: "Checkout" },
-      { src: "projects/shopping-orders.png", alt: "Shopping App order update illustration", caption: "Order updates" },
+      { src: "projects/shopping-catalogue.png", alt: "EasyStore Shopping App personalised product catalogue", caption: "Personalised catalogue" },
+      { src: "projects/shopping-checkout-real.png", alt: "EasyStore Shopping App cart and one-tap checkout", caption: "Cart and checkout" },
+      { src: "projects/shopping-orders-real.png", alt: "EasyStore Shopping App order history and buy-again flow", caption: "Order history" },
     ],
   },
   {
@@ -150,20 +150,6 @@ const projects = [
     tags: ["React Native", "Redux", "React.js"],
     images: [
       { src: "projects/chillibuddy.png", alt: "Chillibuddy mobile screens showing local food categories and promotions", caption: "Discovery and promotions" },
-    ],
-  },
-  {
-    id: "ufresh",
-    number: "06",
-    title: "Ufresh",
-    label: "Earlier project · Grocery commerce",
-    summary: "A grocery-shopping app built by a three-person team, covering the customer journey from browsing to release.",
-    contribution: "I handled Flutter development and release work, fixed stability issues, and helped make the shopping flow easier to follow.",
-    decision: "Keep the main shopping path straightforward and give a small team a release process we could repeat without drama.",
-    result: "We took the product from active development to a shipped mobile app while improving reliability along the way.",
-    tags: ["Flutter", "Mobile releases", "Testing", "Small team"],
-    images: [
-      { src: "projects/ufresh-illustration.png", alt: "Concept illustration of a phone beside a grocery basket and delivery box", caption: "Concept illustration, not a product screenshot" },
     ],
   },
 ];
@@ -458,7 +444,7 @@ export default function Portfolio() {
             <div className="project-list" aria-label="Product projects">
               {projects.map((project) => (
                 <article id={`project-${project.id}`} className="project-row" key={project.id} data-reveal="project">
-                  <div className={`project-gallery gallery-${project.images.length}`}>
+                  <div className={`project-gallery gallery-${project.images.length} project-gallery-${project.id}`}>
                     {project.images.map((image) => (
                       <figure key={image.src}>
                         <button type="button" onClick={() => openImage(image)} aria-label={`View ${image.caption}`}>

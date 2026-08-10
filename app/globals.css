@@ -912,6 +912,18 @@ h2 {
   grid-column: 1 / -1;
 }
 
+.project-gallery-shopping-app {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-gallery-shopping-app figure:first-child {
+  grid-column: auto;
+}
+
+.project-gallery-shopping-app img {
+  aspect-ratio: auto;
+}
+
 .project-gallery figure {
   margin: 0;
 }

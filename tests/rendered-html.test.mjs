@@ -26,7 +26,6 @@ test("server-renders Xavier's portfolio", async () => {
   assert.match(html, /EasyStore Shopping App/);
   assert.match(html, /Workz2gether/);
   assert.match(html, /Chillibuddy/);
-  assert.match(html, /Ufresh/);
   assert.match(html, /Problems I’ve enjoyed solving/);
   assert.match(html, /AI is useful when the workflow is good/);
   assert.match(html, /about 7 seconds to about 1 second/);
@@ -67,10 +66,12 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /prefers-reduced-motion/);
   assert.match(page, /src: "projects\/easystore-mobile\.png"/);
   assert.match(page, /src: "projects\/pos-quick-actions\.png"/);
-  assert.match(page, /src: "projects\/shopping-products\.png"/);
+  assert.match(page, /src: "projects\/shopping-catalogue\.png"/);
+  assert.match(page, /src: "projects\/shopping-checkout-real\.png"/);
+  assert.match(page, /src: "projects\/shopping-orders-real\.png"/);
   assert.match(page, /src: "projects\/workz2gether\.png"/);
   assert.match(page, /src: "projects\/chillibuddy\.png"/);
-  assert.match(page, /src: "projects\/ufresh-illustration\.png"/);
+  assert.doesNotMatch(page, /project-ufresh|ufresh-illustration/);
   assert.match(page, /src="xavier-genmoji\.png"/);
   assert.match(page, /src="xavier-portrait\.png"/);
   assert.doesNotMatch(page, /activeProject|floating-phone|stacked-app-windows|maker-tools-cluster/);
@@ -125,12 +126,11 @@ test("keeps interactions accessible and the starter removed", async () => {
     access(new URL("../public/projects/pos-quick-actions.png", import.meta.url)),
     access(new URL("../public/projects/pos-carts.png", import.meta.url)),
     access(new URL("../public/projects/pos-receipt.png", import.meta.url)),
-    access(new URL("../public/projects/shopping-products.png", import.meta.url)),
-    access(new URL("../public/projects/shopping-checkout.png", import.meta.url)),
-    access(new URL("../public/projects/shopping-orders.png", import.meta.url)),
+    access(new URL("../public/projects/shopping-catalogue.png", import.meta.url)),
+    access(new URL("../public/projects/shopping-checkout-real.png", import.meta.url)),
+    access(new URL("../public/projects/shopping-orders-real.png", import.meta.url)),
     access(new URL("../public/projects/workz2gether.png", import.meta.url)),
     access(new URL("../public/projects/chillibuddy.png", import.meta.url)),
-    access(new URL("../public/projects/ufresh-illustration.png", import.meta.url)),
     access(new URL("../public/xavier-genmoji.png", import.meta.url)),
     access(new URL("../public/xavier-portrait.png", import.meta.url)),
     access(new URL("../public/favicon.svg", import.meta.url)),
