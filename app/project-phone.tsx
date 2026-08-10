@@ -6,12 +6,14 @@ export default function ProjectPhone() {
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
+  const [mobileEnabled, setMobileEnabled] = useState(false);
 
   useEffect(() => {
     const stage = stageRef.current;
     const canvasHost = canvasRef.current;
-    const canAnimate = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
-    if (!stage || !canvasHost || !canAnimate.matches) return;
+    const desktop = window.matchMedia("(min-width: 981px)").matches;
+    const canAnimate = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    if (!stage || !canvasHost || !canAnimate || (!desktop && !mobileEnabled)) return;
 
     let disposed = false;
     let destroy = () => {};
@@ -24,8 +26,8 @@ export default function ProjectPhone() {
           if (disposed) return;
 
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 100);
-          camera.position.set(0, 0.1, 7.8);
+          const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+          camera.position.set(0, 0.05, 9.3);
 
           const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -35,8 +37,8 @@ export default function ProjectPhone() {
           renderer.domElement.setAttribute("aria-hidden", "true");
           canvasHost.appendChild(renderer.domElement);
 
-          const phone = new THREE.Group();
-          scene.add(phone);
+          const playground = new THREE.Group();
+          scene.add(playground);
 
           const roundedRectangle = (width: number, height: number, radius: number) => {
             const shape = new THREE.Shape();
@@ -53,6 +55,9 @@ export default function ProjectPhone() {
             shape.quadraticCurveTo(left, bottom, left + radius, bottom);
             return shape;
           };
+
+          const phone = new THREE.Group();
+          playground.add(phone);
 
           const bodyGeometry = new THREE.ExtrudeGeometry(roundedRectangle(1.72, 3.42, 0.25), {
             depth: 0.2,
@@ -83,11 +88,11 @@ export default function ProjectPhone() {
           addPanel(1.48, 3.08, 0, 0, 0xf8faff, 0.16);
           addPanel(1.48, 0.54, 0, 1.27, 0x275ee7);
           addPanel(0.58, 0.07, -0.2, 1.28, 0xffffff, 0.18);
-          addPanel(1.16, 0.72, 0, 0.48, 0xe6eeff);
+          const featurePanel = addPanel(1.16, 0.72, 0, 0.48, 0xe6eeff);
           addPanel(0.72, 0.08, -0.16, 0.68, 0x1743b3, 0.18);
           addPanel(0.92, 0.05, -0.06, 0.49, 0x9db7f5, 0.18);
-          addPanel(0.52, 0.74, -0.3, -0.5, 0xffffff);
-          addPanel(0.52, 0.74, 0.3, -0.5, 0xffffff);
+          const screenCardLeft = addPanel(0.52, 0.74, -0.3, -0.5, 0xffffff);
+          const screenCardRight = addPanel(0.52, 0.74, 0.3, -0.5, 0xffffff);
           addPanel(0.3, 0.07, -0.3, -0.27, 0x275ee7, 0.18);
           addPanel(0.3, 0.07, 0.3, -0.27, 0x1743b3, 0.18);
           addPanel(0.36, 0.04, -0.3, -0.47, 0xc4d4f8, 0.18);
@@ -109,12 +114,99 @@ export default function ProjectPhone() {
           sideButton.position.set(0.91, 0.45, 0);
           phone.add(sideButton);
 
+          const platform = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.2, 2.35, 0.24, 64),
+            new THREE.MeshStandardMaterial({ color: 0x275ee7, roughness: 0.48, metalness: 0.04 }),
+          );
+          platform.position.y = -1.82;
+          platform.receiveShadow = true;
+          platform.castShadow = true;
+          playground.add(platform);
+
+          const makeCard = (color: number, accent: number) => {
+            const card = new THREE.Group();
+            const cardGeometry = new THREE.ExtrudeGeometry(roundedRectangle(1.08, 0.72, 0.12), {
+              depth: 0.07,
+              bevelEnabled: true,
+              bevelSegments: 3,
+              bevelSize: 0.025,
+              bevelThickness: 0.02,
+            });
+            cardGeometry.center();
+            const surface = new THREE.Mesh(cardGeometry, new THREE.MeshStandardMaterial({ color, roughness: 0.42 }));
+            surface.castShadow = true;
+            card.add(surface);
+            const bar = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.08, 0.025), new THREE.MeshBasicMaterial({ color: accent }));
+            bar.position.set(-0.08, 0.16, 0.075);
+            card.add(bar);
+            const line = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.045, 0.02), new THREE.MeshBasicMaterial({ color: 0xc4d4f8 }));
+            line.position.set(0, -0.11, 0.075);
+            card.add(line);
+            return card;
+          };
+
+          const leftCard = makeCard(0xffffff, 0x275ee7);
+          const rightCard = makeCard(0x1743b3, 0xffffff);
+          playground.add(leftCard, rightCard);
+
+          const code = new THREE.Group();
+          const codeMaterial = new THREE.MeshStandardMaterial({ color: 0x12151b, roughness: 0.4 });
+          [-1, 1].forEach((side) => {
+            [-1, 1].forEach((turn) => {
+              const stroke = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.09, 0.09), codeMaterial);
+              stroke.position.set(side * 0.16, turn * 0.13, 0);
+              stroke.rotation.z = side * turn * 0.62;
+              code.add(stroke);
+            });
+          });
+          playground.add(code);
+
+          const sparkleShape = new THREE.Shape();
+          for (let index = 0; index < 16; index += 1) {
+            const angle = (index / 16) * Math.PI * 2;
+            const radius = index % 4 === 0 ? 0.42 : index % 2 === 0 ? 0.18 : 0.1;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            if (index === 0) sparkleShape.moveTo(x, y);
+            else sparkleShape.lineTo(x, y);
+          }
+          sparkleShape.closePath();
+          const sparkle = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(sparkleShape, { depth: 0.08, bevelEnabled: false }),
+            new THREE.MeshStandardMaterial({ color: 0x275ee7, roughness: 0.35 }),
+          );
+          playground.add(sparkle);
+
+          const cursorShape = new THREE.Shape();
+          cursorShape.moveTo(-0.28, -0.4);
+          cursorShape.lineTo(-0.28, 0.42);
+          cursorShape.lineTo(0.32, 0.05);
+          cursorShape.lineTo(0.02, -0.02);
+          cursorShape.lineTo(0.18, -0.34);
+          cursorShape.lineTo(-0.02, -0.42);
+          cursorShape.lineTo(-0.16, -0.1);
+          cursorShape.closePath();
+          const cursor = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(cursorShape, { depth: 0.08, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02 }),
+            new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }),
+          );
+          playground.add(cursor);
+
+          const floatingPieces = [
+            { object: leftCard, home: [-1.55, 0.76, 0.12], remix: [-1.4, -0.45, 0.4], phase: 0.2 },
+            { object: rightCard, home: [1.5, -0.28, -0.02], remix: [1.48, 0.72, -0.06], phase: 1.4 },
+            { object: code, home: [-1.45, -0.72, 0.34], remix: [0.95, -0.95, 0.42], phase: 2.4 },
+            { object: sparkle, home: [1.42, 1.12, 0.28], remix: [-1.25, 1.2, 0.2], phase: 3.1 },
+            { object: cursor, home: [1.55, 0.48, 0.48], remix: [-1.62, 0.22, 0.45], phase: 4.2 },
+          ];
+          floatingPieces.forEach(({ object, home }) => object.position.set(home[0], home[1], home[2]));
+
           const floor = new THREE.Mesh(
-            new THREE.PlaneGeometry(5, 4),
+            new THREE.PlaneGeometry(7, 5),
             new THREE.ShadowMaterial({ color: 0x1743b3, opacity: 0.13 }),
           );
           floor.rotation.x = -Math.PI / 2;
-          floor.position.y = -1.9;
+          floor.position.y = -1.96;
           floor.receiveShadow = true;
           scene.add(floor);
 
@@ -125,8 +217,11 @@ export default function ProjectPhone() {
           scene.add(keyLight);
 
           let targetX = 0.04;
-          let targetY = -0.16;
+          let targetY = -0.12;
+          let remixed = false;
+          let scrollSettle = 1;
           let frame = 0;
+          const targetPosition = new THREE.Vector3();
 
           const resize = () => {
             const { width, height } = canvasHost.getBoundingClientRect();
@@ -139,29 +234,53 @@ export default function ProjectPhone() {
           resizeObserver.observe(canvasHost);
           resize();
 
+          const updateScrollSettle = () => {
+            const rect = stage.getBoundingClientRect();
+            scrollSettle = THREE.MathUtils.clamp((window.innerHeight * 0.92 - rect.top) / (window.innerHeight * 0.42), 0, 1);
+          };
+          updateScrollSettle();
+          window.addEventListener("scroll", updateScrollSettle, { passive: true });
+
+          const remixScene = () => {
+            remixed = !remixed;
+          };
           let dragging = false;
+          let distance = 0;
           let lastX = 0;
           let lastY = 0;
           const startDrag = (event: PointerEvent) => {
             dragging = true;
+            distance = 0;
             lastX = event.clientX;
             lastY = event.clientY;
             stage.setPointerCapture(event.pointerId);
             stage.classList.add("is-dragging");
           };
-          const movePhone = (event: PointerEvent) => {
+          const moveScene = (event: PointerEvent) => {
             if (!dragging) return;
-            targetY += (event.clientX - lastX) * 0.012;
-            targetX = Math.max(-0.38, Math.min(0.38, targetX + (event.clientY - lastY) * 0.006));
+            const deltaX = event.clientX - lastX;
+            const deltaY = event.clientY - lastY;
+            distance += Math.abs(deltaX) + Math.abs(deltaY);
+            targetY += deltaX * 0.012;
+            targetX = Math.max(-0.38, Math.min(0.38, targetX + deltaY * 0.006));
             lastX = event.clientX;
             lastY = event.clientY;
           };
-          const stopDrag = (event: PointerEvent) => {
+          const stopDrag = (event: PointerEvent, remix = true) => {
+            if (!dragging) return;
             dragging = false;
             if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
             stage.classList.remove("is-dragging");
+            if (remix && distance < 6) remixScene();
           };
-          const rotateWithKeys = (event: KeyboardEvent) => {
+          const finishDrag = (event: PointerEvent) => stopDrag(event);
+          const cancelDrag = (event: PointerEvent) => stopDrag(event, false);
+          const useKeyboard = (event: KeyboardEvent) => {
+            if (["Enter", " "].includes(event.key)) {
+              event.preventDefault();
+              remixScene();
+              return;
+            }
             if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
             event.preventDefault();
             if (event.key === "ArrowLeft") targetY -= 0.3;
@@ -170,15 +289,29 @@ export default function ProjectPhone() {
             if (event.key === "ArrowDown") targetX = Math.min(0.38, targetX + 0.12);
           };
           stage.addEventListener("pointerdown", startDrag);
-          stage.addEventListener("pointermove", movePhone);
-          stage.addEventListener("pointerup", stopDrag);
-          stage.addEventListener("pointercancel", stopDrag);
-          stage.addEventListener("keydown", rotateWithKeys);
+          stage.addEventListener("pointermove", moveScene);
+          stage.addEventListener("pointerup", finishDrag);
+          stage.addEventListener("pointercancel", cancelDrag);
+          stage.addEventListener("keydown", useKeyboard);
 
           const animate = (time: number) => {
-            phone.rotation.x += (targetX - phone.rotation.x) * 0.06;
-            phone.rotation.y += (targetY - phone.rotation.y) * 0.06;
-            phone.position.y = Math.sin(time * 0.0011) * 0.045;
+            playground.rotation.x += (targetX - playground.rotation.x) * 0.06;
+            playground.rotation.y += (targetY - playground.rotation.y) * 0.06;
+            phone.position.y = Math.sin(time * 0.0011) * 0.04;
+            featurePanel.position.y = 0.48 + Math.sin(time * 0.0014) * 0.025;
+            screenCardLeft.rotation.z = Math.sin(time * 0.001) * 0.015;
+            screenCardRight.rotation.z = -screenCardLeft.rotation.z;
+            floatingPieces.forEach(({ object, home, remix, phase }) => {
+              const destination = remixed ? remix : home;
+              const spread = 1 + (1 - scrollSettle) * 0.24;
+              targetPosition.set(
+                destination[0] * spread,
+                destination[1] + Math.sin(time * 0.0012 + phase) * 0.045,
+                destination[2],
+              );
+              object.position.lerp(targetPosition, 0.07);
+              object.rotation.z = Math.sin(time * 0.0008 + phase) * 0.055;
+            });
             renderer.render(scene, camera);
             frame = window.requestAnimationFrame(animate);
           };
@@ -192,7 +325,7 @@ export default function ProjectPhone() {
             },
             { rootMargin: "180px" },
           );
-          phone.rotation.set(targetX, targetY, 0);
+          playground.rotation.set(targetX, targetY, 0);
           renderer.render(scene, camera);
           visibilityObserver.observe(stage);
           setIsReady(true);
@@ -201,11 +334,12 @@ export default function ProjectPhone() {
             if (frame) window.cancelAnimationFrame(frame);
             visibilityObserver.disconnect();
             resizeObserver.disconnect();
+            window.removeEventListener("scroll", updateScrollSettle);
             stage.removeEventListener("pointerdown", startDrag);
-            stage.removeEventListener("pointermove", movePhone);
-            stage.removeEventListener("pointerup", stopDrag);
-            stage.removeEventListener("pointercancel", stopDrag);
-            stage.removeEventListener("keydown", rotateWithKeys);
+            stage.removeEventListener("pointermove", moveScene);
+            stage.removeEventListener("pointerup", finishDrag);
+            stage.removeEventListener("pointercancel", cancelDrag);
+            stage.removeEventListener("keydown", useKeyboard);
             scene.traverse((object) => {
               if (!(object instanceof THREE.Mesh)) return;
               object.geometry.dispose();
@@ -226,17 +360,22 @@ export default function ProjectPhone() {
       loadObserver.disconnect();
       destroy();
     };
-  }, []);
+  }, [mobileEnabled]);
 
   return (
     <figure
       className={`project-phone-stage${isReady ? " is-ready" : ""}`}
       ref={stageRef}
-      tabIndex={0}
-      aria-label="Interactive 3D phone. Drag it or use the arrow keys to rotate it."
+      tabIndex={isReady ? 0 : -1}
+      aria-label={isReady ? "Interactive 3D product playground. Drag to rotate, tap to remix, or use the arrow keys." : "Product playground preview"}
     >
       <div className="project-phone-canvas" ref={canvasRef} />
       <div className="project-phone-fallback" aria-hidden="true">
+        <span className="fallback-platform" />
+        <span className="fallback-float fallback-float-left"><i /><i /></span>
+        <span className="fallback-float fallback-float-right"><i /><i /></span>
+        <span className="fallback-code">&lt;/&gt;</span>
+        <span className="fallback-sparkle">✦</span>
         <div className="project-phone-fallback-device">
           <div className="project-phone-fallback-screen">
             <span className="fallback-header" />
@@ -247,8 +386,13 @@ export default function ProjectPhone() {
           </div>
         </div>
       </div>
-      <span className="project-phone-hint" aria-hidden="true">Drag to rotate</span>
-      <figcaption className="sr-only">Interactive 3D mobile phone model</figcaption>
+      {!isReady && (
+        <button className="project-phone-load" type="button" onClick={() => setMobileEnabled(true)}>
+          Play with it <span aria-hidden="true">↗</span>
+        </button>
+      )}
+      <span className="project-phone-hint" aria-hidden="true">Drag to rotate · Tap to remix</span>
+      <figcaption className="sr-only">Interactive 3D product playground with a phone and floating interface pieces</figcaption>
     </figure>
   );
 }
