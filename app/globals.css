@@ -615,7 +615,13 @@ h2 {
   margin: 0;
   border-radius: 1rem;
   background: #f1f5ff;
+  cursor: grab;
   isolation: isolate;
+  touch-action: pan-y;
+}
+
+.project-phone-stage.is-dragging {
+  cursor: grabbing;
 }
 
 .project-phone-stage::before {
@@ -724,6 +730,19 @@ h2 {
 
 .project-phone-stage.is-ready .project-phone-fallback {
   display: none;
+}
+
+.project-phone-hint {
+  position: absolute;
+  z-index: 2;
+  right: 0.7rem;
+  bottom: 0.65rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: #394151;
+  font-size: 0.62rem;
+  font-weight: 800;
 }
 
 .project-card {
@@ -1088,6 +1107,11 @@ footer p {
 
   .project-phone-stage {
     width: min(360px, 100%);
+    cursor: default;
+  }
+
+  .project-phone-hint {
+    display: none;
   }
 
   .intro-shell {

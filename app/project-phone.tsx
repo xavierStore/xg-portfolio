@@ -139,17 +139,41 @@ export default function ProjectPhone() {
           resizeObserver.observe(canvasHost);
           resize();
 
+          let dragging = false;
+          let lastX = 0;
+          let lastY = 0;
+          const startDrag = (event: PointerEvent) => {
+            dragging = true;
+            lastX = event.clientX;
+            lastY = event.clientY;
+            stage.setPointerCapture(event.pointerId);
+            stage.classList.add("is-dragging");
+          };
           const movePhone = (event: PointerEvent) => {
-            const bounds = stage.getBoundingClientRect();
-            targetY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.34;
-            targetX = -((event.clientY - bounds.top) / bounds.height - 0.5) * 0.16;
+            if (!dragging) return;
+            targetY += (event.clientX - lastX) * 0.012;
+            targetX = Math.max(-0.38, Math.min(0.38, targetX + (event.clientY - lastY) * 0.006));
+            lastX = event.clientX;
+            lastY = event.clientY;
           };
-          const resetPhone = () => {
-            targetX = 0.04;
-            targetY = -0.16;
+          const stopDrag = (event: PointerEvent) => {
+            dragging = false;
+            if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+            stage.classList.remove("is-dragging");
           };
+          const rotateWithKeys = (event: KeyboardEvent) => {
+            if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+            event.preventDefault();
+            if (event.key === "ArrowLeft") targetY -= 0.3;
+            if (event.key === "ArrowRight") targetY += 0.3;
+            if (event.key === "ArrowUp") targetX = Math.max(-0.38, targetX - 0.12);
+            if (event.key === "ArrowDown") targetX = Math.min(0.38, targetX + 0.12);
+          };
+          stage.addEventListener("pointerdown", startDrag);
           stage.addEventListener("pointermove", movePhone);
-          stage.addEventListener("pointerleave", resetPhone);
+          stage.addEventListener("pointerup", stopDrag);
+          stage.addEventListener("pointercancel", stopDrag);
+          stage.addEventListener("keydown", rotateWithKeys);
 
           const animate = (time: number) => {
             phone.rotation.x += (targetX - phone.rotation.x) * 0.06;
@@ -168,6 +192,8 @@ export default function ProjectPhone() {
             },
             { rootMargin: "180px" },
           );
+          phone.rotation.set(targetX, targetY, 0);
+          renderer.render(scene, camera);
           visibilityObserver.observe(stage);
           setIsReady(true);
 
@@ -175,8 +201,11 @@ export default function ProjectPhone() {
             if (frame) window.cancelAnimationFrame(frame);
             visibilityObserver.disconnect();
             resizeObserver.disconnect();
+            stage.removeEventListener("pointerdown", startDrag);
             stage.removeEventListener("pointermove", movePhone);
-            stage.removeEventListener("pointerleave", resetPhone);
+            stage.removeEventListener("pointerup", stopDrag);
+            stage.removeEventListener("pointercancel", stopDrag);
+            stage.removeEventListener("keydown", rotateWithKeys);
             scene.traverse((object) => {
               if (!(object instanceof THREE.Mesh)) return;
               object.geometry.dispose();
@@ -200,7 +229,12 @@ export default function ProjectPhone() {
   }, []);
 
   return (
-    <figure className={`project-phone-stage${isReady ? " is-ready" : ""}`} ref={stageRef} data-reveal="phone">
+    <figure
+      className={`project-phone-stage${isReady ? " is-ready" : ""}`}
+      ref={stageRef}
+      tabIndex={0}
+      aria-label="Interactive 3D phone. Drag it or use the arrow keys to rotate it."
+    >
       <div className="project-phone-canvas" ref={canvasRef} />
       <div className="project-phone-fallback" aria-hidden="true">
         <div className="project-phone-fallback-device">
@@ -213,6 +247,7 @@ export default function ProjectPhone() {
           </div>
         </div>
       </div>
+      <span className="project-phone-hint" aria-hidden="true">Drag to rotate</span>
       <figcaption className="sr-only">Interactive 3D mobile phone model</figcaption>
     </figure>
   );

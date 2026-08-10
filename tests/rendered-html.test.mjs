@@ -76,6 +76,11 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(projectPhone, /prefers-reduced-motion: no-preference/);
   assert.match(projectPhone, /camera\.position\.set\(0, 0\.1, 7\.8\)/);
   assert.doesNotMatch(projectPhone, /TextureLoader|projects\//);
+  assert.doesNotMatch(projectPhone, /data-reveal/);
+  assert.match(projectPhone, /pointerdown/);
+  assert.match(projectPhone, /ArrowLeft/);
+  assert.match(projectPhone, /phone\.rotation\.set\(targetX, targetY, 0\)/);
+  assert.match(projectPhone, /tabIndex=\{0\}/);
   assert.match(projectPhone, /window\.cancelAnimationFrame/);
   assert.match(css, /\.headline-tail[\s\S]*display:\s*flex[\s\S]*align-items:\s*baseline[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.changing-word::after/);
