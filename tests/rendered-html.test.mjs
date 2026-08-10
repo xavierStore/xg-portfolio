@@ -65,7 +65,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(page, /aria-pressed=/);
   assert.match(page, /prefers-reduced-motion/);
   assert.match(page, /src: "projects\/easystore-mobile\.png"/);
-  assert.match(page, /src: "projects\/pos-quick-actions\.png"/);
+  assert.match(page, /src: "projects\/pos-showcase\.png"/);
   assert.match(page, /src: "projects\/shopping-catalogue\.png"/);
   assert.match(page, /src: "projects\/shopping-checkout-real\.png"/);
   assert.match(page, /src: "projects\/shopping-orders-real\.png"/);
@@ -78,6 +78,8 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.project-row/);
   assert.match(css, /\.image-dialog::backdrop/);
+  assert.match(css, /\.image-dialog\[open\][\s\S]*display:\s*grid/);
+  assert.match(css, /\.project-gallery\.gallery-3\.project-gallery-shopping-app figure:first-child/);
   assert.match(css, /\.ai-steps/);
   assert.match(page, /className="headline-lead">I like making/);
   assert.match(page, /className="changing-word" key=/);
@@ -123,9 +125,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.doesNotMatch(`${page}\n${layout}`, /johor|malaysia|singapore|puchong/i);
   await Promise.all([
     access(new URL("../public/projects/easystore-mobile.png", import.meta.url)),
-    access(new URL("../public/projects/pos-quick-actions.png", import.meta.url)),
-    access(new URL("../public/projects/pos-carts.png", import.meta.url)),
-    access(new URL("../public/projects/pos-receipt.png", import.meta.url)),
+    access(new URL("../public/projects/pos-showcase.png", import.meta.url)),
     access(new URL("../public/projects/shopping-catalogue.png", import.meta.url)),
     access(new URL("../public/projects/shopping-checkout-real.png", import.meta.url)),
     access(new URL("../public/projects/shopping-orders-real.png", import.meta.url)),

@@ -103,9 +103,7 @@ const projects = [
     result: "Order completion became local-first and sync moved to the background, cutting a common checkout path from about 7 seconds to about 1 second.",
     tags: ["Flutter", "Payments", "Local storage", "Background sync", "Native printing"],
     images: [
-      { src: "projects/pos-quick-actions.png", alt: "EasyStore POS quick actions and checkout interface", caption: "Quick actions and checkout" },
-      { src: "projects/pos-carts.png", alt: "EasyStore POS multiple shopping carts interface", caption: "Multiple carts" },
-      { src: "projects/pos-receipt.png", alt: "Illustration of a detailed point-of-sale receipt", caption: "Receipt improvements" },
+      { src: "projects/pos-showcase.png", alt: "EasyStore POS checkout and order management screens", caption: "Checkout and order operations" },
     ],
   },
   {

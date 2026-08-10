@@ -912,16 +912,25 @@ h2 {
   grid-column: 1 / -1;
 }
 
-.project-gallery-shopping-app {
+.project-gallery.gallery-3.project-gallery-shopping-app {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.project-gallery-shopping-app figure:first-child {
+.project-gallery.gallery-3.project-gallery-shopping-app figure:first-child {
   grid-column: auto;
 }
 
+.project-gallery-shopping-app button {
+  display: grid;
+  aspect-ratio: 9 / 16;
+  place-items: center;
+  padding: 0.4rem;
+}
+
 .project-gallery-shopping-app img {
+  height: 100%;
   aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .project-gallery figure {
@@ -955,6 +964,11 @@ h2 {
 .project-gallery.gallery-1 img {
   aspect-ratio: 16 / 10;
   object-fit: cover;
+}
+
+.project-gallery-pos img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
 }
 
 .project-gallery figcaption {
@@ -1141,14 +1155,19 @@ h2 {
 }
 
 .image-dialog {
-  max-width: min(92vw, 1100px);
-  max-height: 90vh;
-  overflow: visible;
+  width: min(calc(100vw - 2rem), 1100px);
+  height: min(calc(100vh - 2rem), 820px);
+  margin: auto;
+  overflow: hidden;
   border: 0;
   border-radius: 1rem;
   padding: 0;
   background: var(--white);
   box-shadow: 0 30px 90px rgba(9, 18, 39, 0.34);
+}
+
+.image-dialog[open] {
+  display: grid;
 }
 
 .image-dialog::backdrop {
@@ -1157,22 +1176,25 @@ h2 {
 }
 
 .image-dialog figure {
-  max-height: 86vh;
-  overflow: auto;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
   margin: 0;
   padding: 1rem;
 }
 
 .image-dialog img {
-  width: auto;
-  max-width: 100%;
-  max-height: 76vh;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   margin: auto;
   object-fit: contain;
 }
 
 .image-dialog figcaption {
-  margin-top: 0.75rem;
+  margin: 0;
   color: var(--muted);
   font-size: 0.78rem;
   text-align: center;
@@ -1181,8 +1203,8 @@ h2 {
 .dialog-close {
   position: absolute;
   z-index: 2;
-  top: -1rem;
-  right: -1rem;
+  top: 0.75rem;
+  right: 0.75rem;
   display: grid;
   width: 44px;
   height: 44px;
