@@ -934,6 +934,9 @@ h2 {
 }
 
 .project-gallery figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: start;
   margin: 0;
 }
 
@@ -956,6 +959,7 @@ h2 {
 }
 
 .project-gallery img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
