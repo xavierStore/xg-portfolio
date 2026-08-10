@@ -29,6 +29,7 @@ test("server-renders Xavier's portfolio", async () => {
   assert.match(html, /Rails &amp; Vue\.js/);
   assert.match(html, /Mobile Engineer I/);
   assert.match(html, /Jul 2025 – Now/);
+  assert.match(html, /Here’s what I’ve been up to\./);
   assert.match(html, /mailto:goh1406@gmail\.com/);
   assert.match(html, /Xavier_Goh_Resume\.pdf/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
@@ -93,6 +94,7 @@ test("keeps interactions accessible and the starter removed", async () => {
   assert.doesNotMatch(page, /seven seconds to one/i);
   assert.doesNotMatch(page, /Firebase Cloud Functions|AWS Lightsail|cloud deployments/i);
   assert.match(layout, /Xavier Goh \| Mobile Software Engineer/);
+  assert.match(layout, /new URL\("favicon\.svg", base\)/);
   assert.doesNotMatch(`${page}\n${layout}`, /—/);
   assert.doesNotMatch(page, /badge:\s*"Promotion"|Promoted to|Promoted from/i);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
@@ -104,6 +106,7 @@ test("keeps interactions accessible and the starter removed", async () => {
     access(new URL("../public/projects/chillibuddy.png", import.meta.url)),
     access(new URL("../public/xavier-genmoji.png", import.meta.url)),
     access(new URL("../public/xavier-portrait.png", import.meta.url)),
+    access(new URL("../public/favicon.svg", import.meta.url)),
     assert.rejects(access(new URL("../app/_sites-preview", import.meta.url))),
   ]);
 });

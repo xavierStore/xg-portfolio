@@ -4,8 +4,8 @@
 - Add one restrained interactive 3D phone to the project showcase and publish it to the existing private Sites preview first.
 
 ## Scope
-- In scope: one fully visible Three.js phone, a generic app interface, gentle pointer motion, responsive fallback, reduced-motion behavior, and Sites deployment.
-- Out of scope: additional 3D objects, GitHub Pages deployment, project-content changes, and visual changes elsewhere on the page.
+- In scope: one fully visible Three.js phone, a generic app interface, gentle pointer motion, responsive fallback, reduced-motion behavior, Sites deployment, and the approved GitHub Pages release.
+- Out of scope: additional 3D objects and broader visual changes elsewhere on the page.
 
 ## Discovered Context
 - 2026-08-10: The project showcase is a vertical list of three native disclosures using local square gallery images.
@@ -17,6 +17,7 @@
 
 ## Questions And Answers
 - 2026-08-10: Should the restrained 3D phone be implemented? The user approved it and requested the Sites version first.
+- 2026-08-10: Should the approved version be published to GitHub Pages? The user approved it and also requested an XG. favicon and a friendlier experience heading.
 
 ## Decisions
 - 2026-08-10: Use raw Three.js rather than a React wrapper so the effect adds only one runtime dependency and stays locally contained.
@@ -29,9 +30,11 @@
 - 2026-08-10: The phone pauses while offscreen and falls back to a still CSS phone on tablet, mobile, reduced-motion, or WebGL failure.
 - 2026-08-10: The canvas renders once before replacing the fallback and is no longer tied to the page reveal observer.
 - 2026-08-10: Desktop visitors can drag to rotate the model; keyboard visitors can rotate it with the arrow keys.
+- 2026-08-10: Replaced the portrait favicon with the compact XG. brand mark and changed the experience heading to “Here’s what I’ve been up to.”
 
 ## Validation
 - 2026-08-10: `npm test` passed the production build and all rendered-page checks; Three.js remains a separate lazy chunk.
+- 2026-08-10: `npm run build:pages` exported the complete interactive phone, XG. favicon, and updated experience heading with repository-safe asset paths.
 
 ## Review And Feedback
 - 2026-08-10: The first version cropped the device and made the real project screenshot hard to read. Replaced it with a fully framed generic 3D phone.
@@ -40,4 +43,4 @@
 ## Reusable Learnings
 
 ## Follow-ups
-- Publish to GitHub Pages only after the user approves the Sites version.
+- None.

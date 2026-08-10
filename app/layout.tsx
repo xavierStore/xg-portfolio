@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title,
   description,
   icons: {
-    icon: new URL("xavier-avatar.jpg", base).toString(),
-    shortcut: new URL("xavier-avatar.jpg", base).toString(),
+    icon: new URL("favicon.svg", base).toString(),
+    shortcut: new URL("favicon.svg", base).toString(),
   },
   openGraph: {
     title,

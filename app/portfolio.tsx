@@ -326,7 +326,7 @@ export default function Portfolio() {
             <div className="experience-heading">
               <div>
                 <p className="section-kicker" data-reveal="label">Experience</p>
-                <h2 id="experience-title" data-reveal="heading">Good work, shipped.</h2>
+                <h2 id="experience-title" data-reveal="heading">Here’s what I’ve been up to.</h2>
               </div>
               <figure className="experience-portrait" data-reveal="portrait">
                 <img
