@@ -18,7 +18,7 @@ Clean, fun, and professional. The voice is direct, curious, and confident withou
 
 ## Anti-references
 
-Generic developer templates, buzzword-heavy résumé pages, childish cartoon styling, decorative project imagery that hides the real work, location-focused copy, and payment or checkout content.
+Generic developer templates, buzzword-heavy résumé pages, childish cartoon styling, decorative project imagery that hides the real work, location-focused copy, and payment-service sales copy on the homepage.
 
 ## Design Principles
 

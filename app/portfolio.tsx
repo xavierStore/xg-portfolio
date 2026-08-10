@@ -79,44 +79,123 @@ const experience = [
 
 const projects = [
   {
-    id: "easystore",
+    id: "mobile-admin",
     number: "01",
-    title: "EasyStore Mobile",
-    summary: "A merchant app revamp that brings essential store operations into one mobile workspace.",
-    problem: "Merchants needed faster access to the everyday tools they used to run their stores.",
-    contribution: "I worked across the Flutter app, Vue.js web platform, native device features, Ruby on Rails backend changes, and product design.",
-    decision: "I kept everyday store tasks close at hand and reused familiar patterns across the app so new features would still feel at home.",
-    result: "Merchants got a quicker, more predictable way to handle day-to-day store work from their phones.",
-    tags: ["Flutter", "iOS & Android", "Vue.js"],
-    image: "projects/easystore-mobile.png",
-    imageAlt: "EasyStore merchant dashboard shown on tablet and mobile screens",
+    title: "EasyStore Mobile Admin",
+    label: "Merchant operations",
+    summary: "A mobile workspace for merchants to handle the everyday work of running a store without reaching for a laptop.",
+    contribution: "I planned and built Flutter features, sketched product flows, handled native mobile work, and followed issues from rough idea through release.",
+    decision: "Keep common jobs close to the main flow and reuse familiar patterns so each new tool still feels like part of the same app.",
+    result: "The app grew into a more useful daily workspace with clearer, more predictable store-management flows.",
+    tags: ["Flutter", "Product planning", "Figma", "iOS & Android"],
+    images: [
+      { src: "projects/easystore-mobile.png", alt: "EasyStore merchant dashboard shown on tablet and mobile screens", caption: "Mobile Admin workspace" },
+    ],
+  },
+  {
+    id: "pos",
+    number: "02",
+    title: "EasyStore POS",
+    label: "Checkout and store operations",
+    summary: "A point-of-sale experience that brings checkout, payments, carts, receipts, and everyday counter work into one mobile flow.",
+    contribution: "I worked on the Flutter POS module, payment integrations, local order handling, native receipt printers, product specs, and production fixes.",
+    decision: "Keep provider-specific payment rules separate while giving checkout one shared lifecycle for setup, payment, verification, and failure handling.",
+    result: "Order completion became local-first and sync moved to the background, cutting a common checkout path from about 7 seconds to about 1 second.",
+    tags: ["Flutter", "Payments", "Local storage", "Background sync", "Native printing"],
+    images: [
+      { src: "projects/pos-quick-actions.png", alt: "EasyStore POS quick actions and checkout interface", caption: "Quick actions and checkout" },
+      { src: "projects/pos-carts.png", alt: "EasyStore POS multiple shopping carts interface", caption: "Multiple carts" },
+      { src: "projects/pos-receipt.png", alt: "Illustration of a detailed point-of-sale receipt", caption: "Receipt improvements" },
+    ],
+  },
+  {
+    id: "shopping-app",
+    number: "03",
+    title: "EasyStore Shopping App",
+    label: "Mobile commerce",
+    summary: "A dedicated shopping app that takes customers from browsing products to checkout and order updates.",
+    contribution: "I helped build and ship the Flutter app, worked through shopping and order flows, and supported the releases on iOS and Android.",
+    decision: "Treat browsing, checkout, and order updates as one continuous journey instead of a collection of separate screens.",
+    result: "EasyStore merchants gained a mobile shopping channel that felt focused, familiar, and ready for repeat purchases.",
+    tags: ["Flutter", "Mobile commerce", "iOS & Android", "App releases"],
+    images: [
+      { src: "projects/shopping-products.png", alt: "Shopping App product-browsing illustration", caption: "Browse products" },
+      { src: "projects/shopping-checkout.png", alt: "Shopping App cart and checkout illustration", caption: "Checkout" },
+      { src: "projects/shopping-orders.png", alt: "Shopping App order update illustration", caption: "Order updates" },
+    ],
   },
   {
     id: "workz2gether",
-    number: "02",
+    number: "04",
     title: "Workz2gether",
+    label: "Team productivity",
     summary: "A cross-platform mobile workspace for assignments, task ownership, and progress.",
-    problem: "Project members needed a clearer way to see their tasks, stages, and progress away from a desktop.",
     contribution: "I built the Flutter app for iOS and Android and connected its assignment and task flows to the existing Laravel API.",
     decision: "I put project stages and task status in the main flow so people could check progress without digging through a stack of screens.",
     result: "Assignments, ownership, and updates lived in one place, which made the app much easier to follow on the go.",
     tags: ["Flutter", "iOS & Android", "Laravel API"],
-    image: "projects/workz2gether.png",
-    imageAlt: "Workz2gether mobile screens showing project stages and assigned tasks",
+    images: [
+      { src: "projects/workz2gether.png", alt: "Workz2gether mobile screens showing project stages and assigned tasks", caption: "Project stages and assigned tasks" },
+    ],
   },
   {
     id: "chillibuddy",
-    number: "03",
+    number: "05",
     title: "Chillibuddy",
+    label: "Discovery and loyalty",
     summary: "A local-business discovery and loyalty app with games, promotions, and rewards.",
-    problem: "Local businesses needed a more engaging way to be discovered and bring customers back.",
     contribution: "I built the React Native mobile experience with Redux, including discovery, loyalty, games, promotions, and rewards flows.",
     decision: "I kept discovery, promotions, and rewards in one flow so the app felt like one experience instead of a bunch of separate features.",
     result: "People could find nearby offers, play for rewards, and come back to the same businesses without hopping between apps.",
     tags: ["React Native", "Redux", "React.js"],
-    image: "projects/chillibuddy.png",
-    imageAlt: "Chillibuddy mobile screens showing local food categories and promotions",
+    images: [
+      { src: "projects/chillibuddy.png", alt: "Chillibuddy mobile screens showing local food categories and promotions", caption: "Discovery and promotions" },
+    ],
   },
+  {
+    id: "ufresh",
+    number: "06",
+    title: "Ufresh",
+    label: "Earlier project · Grocery commerce",
+    summary: "A grocery-shopping app built by a three-person team, covering the customer journey from browsing to release.",
+    contribution: "I handled Flutter development and release work, fixed stability issues, and helped make the shopping flow easier to follow.",
+    decision: "Keep the main shopping path straightforward and give a small team a release process we could repeat without drama.",
+    result: "We took the product from active development to a shipped mobile app while improving reliability along the way.",
+    tags: ["Flutter", "Mobile releases", "Testing", "Small team"],
+    images: [
+      { src: "projects/ufresh-illustration.png", alt: "Concept illustration of a phone beside a grocery basket and delivery box", caption: "Concept illustration, not a product screenshot" },
+    ],
+  },
+];
+
+const problems = [
+  {
+    mark: "01",
+    title: "Making many payment methods feel like one checkout",
+    copy: "Each provider had its own setup, payment, verification, and failure behaviour. I moved the shared lifecycle into one structure, kept provider rules separate, and made order completion local-first so the network no longer held up every sale.",
+  },
+  {
+    mark: "02",
+    title: "Getting receipt printers to behave",
+    copy: "Receipt printing crosses Flutter, native iOS and Android code, device quirks, and real counters where failure is obvious. I worked through printer integration and production issues so the feature stayed dependable outside a clean test setup.",
+  },
+  {
+    mark: "03",
+    title: "Making a growing POS module easier to change",
+    copy: "As the POS feature set grew, I helped turn large requests and production problems into smaller specs, clearer module boundaries, and fixes the team could reason about without touching everything at once.",
+  },
+  {
+    mark: "04",
+    title: "Turning a rough idea into something buildable",
+    copy: "I like the bit before coding too. I sketch the flow, check the awkward states, write down the decisions, and split the work into pieces that design, product, and engineering can actually discuss.",
+  },
+];
+
+const aiWorkflow = [
+  ["Understand", "Read the existing code, trace the real flow, and find the constraints before changing anything."],
+  ["Plan", "Turn the goal into a small buildable plan with decisions, risks, and a clear finish line."],
+  ["Build reusable playbooks", "Create Codex skills and project playbooks for planning, reviews, releases, reliability checks, and recurring work."],
+  ["Review and ship", "Check the diff, run the tests, question the result, and own what finally goes out."],
 ];
 
 const sections = ["about", "experience", "work", "contact"];
@@ -134,9 +213,15 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("about");
   const [portraitMessage, setPortraitMessage] = useState(-1);
   const [showTop, setShowTop] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<(typeof projects)[number]["images"][number] | null>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
   const showNextPortraitMessage = () => setPortraitMessage((current) => (current + 1) % portraitMessages.length);
+  const openImage = (image: (typeof projects)[number]["images"][number]) => {
+    setSelectedImage(image);
+    window.requestAnimationFrame(() => imageDialogRef.current?.showModal());
+  };
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -358,28 +443,36 @@ export default function Portfolio() {
             <div className="work-intro">
               <div>
                 <p className="section-kicker" data-reveal="label">Selected work</p>
-                <h2 id="work-title" data-reveal="heading">A few things I’ve enjoyed making.</h2>
+                <h2 id="work-title" data-reveal="heading">Things I’ve helped build.</h2>
+                <p className="work-lede" data-reveal="heading">A mix of merchant tools, checkout work, shopping apps, and earlier projects. Tap any image for a closer look.</p>
               </div>
               <ProjectPhone />
             </div>
-            <div className="project-list">
-              {projects.map((project) => (
-                <details className={`project-card project-${project.id}`} key={project.id} data-reveal="project">
-                  <summary className="project-toggle">
-                    <span className="project-number">{project.number}</span>
-                    <span className="project-heading">
-                      <span className="project-title">{project.title}</span>
-                      <span className="project-summary">{project.summary}</span>
-                    </span>
-                    <span className="project-plus" aria-hidden="true">+</span>
-                    <span className="project-preview">
-                      <img src={project.image} alt={project.imageAlt} width="1400" height="1400" loading="lazy" />
-                    </span>
-                  </summary>
 
-                  <div className="project-details">
+            <nav className="work-index" aria-label="Work chapters" data-reveal="panel">
+              {projects.map((project) => <a key={project.id} href={`#project-${project.id}`}>{project.number} {project.title}</a>)}
+              <a href="#problems">Problems I’ve enjoyed solving</a>
+              <a href="#ai-workflow">How I build with AI</a>
+            </nav>
+
+            <div className="project-list" aria-label="Product projects">
+              {projects.map((project) => (
+                <article id={`project-${project.id}`} className="project-row" key={project.id} data-reveal="project">
+                  <div className={`project-gallery gallery-${project.images.length}`}>
+                    {project.images.map((image) => (
+                      <figure key={image.src}>
+                        <button type="button" onClick={() => openImage(image)} aria-label={`View ${image.caption}`}>
+                          <img src={image.src} alt={image.alt} width="1400" height="1000" loading="lazy" />
+                        </button>
+                        <figcaption>{image.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <div className="project-copy">
+                    <p className="project-label"><span>{project.number}</span>{project.label}</p>
+                    <h3>{project.title}</h3>
+                    <p className="project-summary">{project.summary}</p>
                     <dl className="project-story">
-                      <div><dt>Problem</dt><dd>{project.problem}</dd></div>
                       <div><dt>My part</dt><dd>{project.contribution}</dd></div>
                       <div><dt>Key decision</dt><dd>{project.decision}</dd></div>
                       <div><dt>Result</dt><dd>{project.result}</dd></div>
@@ -388,9 +481,45 @@ export default function Portfolio() {
                       {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                     </ul>
                   </div>
-                </details>
+                </article>
               ))}
             </div>
+
+            <section id="problems" className="work-chapter problems-chapter" aria-labelledby="problems-title">
+              <p className="section-kicker" data-reveal="label">Under the hood</p>
+              <h2 id="problems-title" data-reveal="heading">Problems I’ve enjoyed solving.</h2>
+              <div className="payment-flow" aria-label="Local-first point-of-sale payment flow" data-reveal="panel">
+                {[
+                  "Checkout",
+                  "Shared payment flow",
+                  "Payment providers",
+                  "Local order",
+                  "Background sync",
+                ].map((step, index) => (
+                  <span key={step}>{step}{index < 4 && <b aria-hidden="true">→</b>}</span>
+                ))}
+              </div>
+              <div className="problem-list">
+                {problems.map((problem) => (
+                  <article key={problem.title} data-reveal="row">
+                    <span>{problem.mark}</span>
+                    <div><h3>{problem.title}</h3><p>{problem.copy}</p></div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="ai-workflow" className="work-chapter ai-chapter" aria-labelledby="ai-title" data-reveal="panel">
+              <p className="section-kicker">How I build with AI</p>
+              <h2 id="ai-title">AI is useful when the workflow is good.</h2>
+              <p className="ai-lede">I use Codex and Claude Code throughout development, but I still decide the approach and own what ships. They help me understand unfamiliar code, plan changes, debug issues, review diffs, and get repetitive work out of the way.</p>
+              <ol className="ai-steps">
+                {aiWorkflow.map(([title, copy]) => (
+                  <li key={title}><h3>{title}</h3><p>{copy}</p></li>
+                ))}
+              </ol>
+              <p className="ai-note">The useful part is not one clever prompt. It is building a repeatable way to understand the work, make a call, check it, and leave the next task easier.</p>
+            </section>
           </section>
 
           <section id="contact" className="content-section contact-section" aria-labelledby="contact-title" data-reveal="heading">
@@ -406,6 +535,23 @@ export default function Portfolio() {
           </footer>
         </div>
       </main>
+
+      <dialog
+        className="image-dialog"
+        ref={imageDialogRef}
+        onClose={() => setSelectedImage(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button className="dialog-close" type="button" onClick={() => imageDialogRef.current?.close()} aria-label="Close image viewer">×</button>
+        {selectedImage && (
+          <figure>
+            <img src={selectedImage.src} alt={selectedImage.alt} width="1600" height="1200" />
+            <figcaption>{selectedImage.caption}</figcaption>
+          </figure>
+        )}
+      </dialog>
 
       <nav className={`floating-section-nav ${showTop ? "is-visible" : ""}`} aria-label="Quick section navigation">
         {sections.map((section) => (
